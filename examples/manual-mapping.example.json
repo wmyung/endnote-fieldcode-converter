@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "document_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "reference_section": {
+    "heading_paragraph_index": 42
+  },
+  "reference_overrides": {
+    "2": {
+      "title": "Corrected title",
+      "doi": "10.1000/corrected.2"
+    }
+  },
+  "additional_references": [
+    {
+      "num": 99,
+      "authors": ["Manual M", "Reviewer R"],
+      "title": "Manually supplied record",
+      "journal": "Manual Journal",
+      "year": "2024",
+      "volume": "12",
+      "issue": "3",
+      "pages": "101-110",
+      "doi": "10.1000/manual.99",
+      "pmid": "12345678"
+    }
+  ],
+  "citation_mappings": [
+    {
+      "candidate_id": "cite-example-unresolved",
+      "reference_numbers": [99],
+      "action": "map"
+    },
+    {
+      "part": "word/document.xml",
+      "paragraph_index": 7,
+      "start": 24,
+      "end": 27,
+      "text": "XYZ",
+      "style": "manual-range",
+      "reference_numbers": [1],
+      "action": "map"
+    },
+    {
+      "candidate_id": "cite-example-not-a-citation",
+      "action": "ignore",
+      "reason": "This token is a table number, not a citation."
+    }
+  ]
+}

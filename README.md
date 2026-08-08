@@ -1,208 +1,194 @@
-# EndNote Field Code Converter
+# EndNote Field Code Converter — Hardened 2.0.1
 
-A ChatGPT Skill and standalone Python utility for converting Microsoft Word manuscripts with plain-text numeric citations into EndNote-ready `.docx` files.
+Plain-text citations and an existing reference list in a Microsoft Word `.docx` manuscript are converted into EndNote-compatible Word fields while preserving the document's visible text and formatting as far as the OOXML structure permits.
 
-The converter replaces ordinary bracketed citations such as `[1]`, `[1,2]`, and `[1-3]` with Microsoft Word field-code sequences using `ADDIN EN.CITE`. It also converts the numbered reference list into an `ADDIN EN.REFLIST` bibliography field. The output is designed to be opened in Microsoft Word with EndNote installed, so the references can be updated, formatted, and managed through EndNote.
+The hardened converter is the default entry point:
 
-## What this project does
-
-This project helps when a manuscript contains references only as plain text but needs to be converted into a Word document that behaves like an EndNote-linked manuscript.
-
-Typical use cases include:
-
-- converting journal manuscripts from plain-text Vancouver-style citations to EndNote-compatible fields;
-- recovering an EndNote-like traveling library from a numbered reference list;
-- preparing biomedical or scientific manuscripts for citation updating and bibliography formatting in EndNote;
-- performing fast offline conversion without DOI lookup;
-- optionally enriching parsed references with CrossRef DOI metadata.
-
-## Repository contents
-
-```text
-.
-├── LICENSE
-├── README.md
-├── RELEASE_NOTES.md
-├── PUBLISH_TO_GITHUB.md
-└── endnote-fieldcode-converter/
-    ├── LICENSE
-    ├── SKILL.md
-    ├── agents/
-    │   └── openai.yaml
-    ├── references/
-    │   ├── bjog-endnote-formatting.md
-    │   ├── bjog-endnote-style.md
-    │   ├── usage.md
-    │   └── validation.md
-    ├── requirements.txt
-    └── scripts/
-        ├── endnote_converter.py
-        ├── endnote_lancet_superscript_converter.py
-        └── format_bjog_endnote_docx.py
+```bash
+python endnote_docx.py -i manuscript.docx -o manuscript_EndNote.docx --strict
 ```
+
+The original specialized converters remain in `endnote-fieldcode-converter/scripts/` for compatibility, but new conversions should start with the root-level `endnote_docx.py`.
+
+## Why this build is different
+
+The converter does not rewrite whole paragraphs. It isolates only the detected citation range, preserves the existing result text and run properties, and inserts compound Word fields containing:
+
+- `ADDIN EN.CITE`
+- nested `ADDIN EN.CITE.DATA`
+- Base64-encoded EndNote XML with the cited records
+- one `ADDIN EN.REFLIST` wrapper around the existing bibliography when the reference section can be wrapped safely
+
+It also provides a deterministic fallback for documents that cannot be resolved automatically. An analysis report contains a `manual_mapping_template`; unresolved citations, missing references, or nonstandard citation spans can be explicitly mapped and then converted in `--strict` mode.
 
 ## Installation
 
-### Use as a ChatGPT Skill
-
-1. Download `skill.zip` from this repository.
-2. Open the ChatGPT Skills page.
-3. Upload `skill.zip`.
-4. Use the Skill on a `.docx` manuscript that contains bracketed numeric citations and a numbered reference list.
-
-### Use as a standalone command-line script
-
-Clone the repository and install the Python dependency:
+Python 3.9 or later is recommended.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/endnote-fieldcode-converter.git
-cd endnote-fieldcode-converter
-python3 -m pip install -r endnote-fieldcode-converter/requirements.txt
+python -m pip install -r requirements-hardened.txt
 ```
 
-Run the converter offline without CrossRef lookup:
+Only `lxml` is required by the hardened converter.
+
+## Safe workflow
+
+### 1. Analyze first
 
 ```bash
-python3 endnote-fieldcode-converter/scripts/endnote_converter.py \
+python endnote_docx.py \
+  -i manuscript.docx \
+  --analyze \
+  --strict \
+  --report manuscript.endnote-analysis.json
+```
+
+In strict analysis mode, exit code `1` means that the report contains an unresolved or unsafe item. No output DOCX is written.
+
+### 2. Convert when the report is clean
+
+```bash
+python endnote_docx.py \
   -i manuscript.docx \
   -o manuscript_EndNote.docx \
-  --skip-crossref
+  --strict \
+  --report manuscript.endnote-report.json
 ```
 
-Run with CrossRef metadata lookup:
+### 3. Supply external bibliographic metadata when needed
 
 ```bash
-python3 endnote-fieldcode-converter/scripts/endnote_converter.py \
+python endnote_docx.py \
   -i manuscript.docx \
-  -o manuscript_EndNote.docx
+  -o manuscript_EndNote.docx \
+  --metadata library.ris \
+  --metadata additional.bib \
+  --strict
 ```
 
-Run a dry check without writing an output file:
+Supported metadata inputs are RIS, ENW/EndNote tagged text, BibTeX, JSON, and CSL-JSON.
+
+### 4. Resolve ambiguous or nonstandard cases explicitly
+
+Edit the `manual_mapping_template` in the analysis report, or save that object as a separate JSON file, and run:
 
 ```bash
-python3 endnote-fieldcode-converter/scripts/endnote_converter.py \
+python endnote_docx.py \
   -i manuscript.docx \
-  --dry-run \
-  --skip-crossref
+  -o manuscript_EndNote.docx \
+  --mapping manuscript.endnote-mapping.json \
+  --strict
 ```
 
-## Supported citation patterns
+See `MANUAL_MAPPING_KO.md`, `manual-mapping.schema.json`, and `examples/manual-mapping.example.json`.
 
-The converter supports common bracketed numeric citation forms:
+## Supported citation forms
 
-```text
-[1]
-[1,2]
-[1, 2]
-[1-3]
-[1,3-5]
-```
+Automatic detection covers common forms including:
 
-For Lancet-style manuscripts, use `endnote_lancet_superscript_converter.py`. It supports bare superscript numeric citations such as `14`, `16`, `25`, `6–8`, and citation numbers attached directly to punctuation or text, such as `diagnosis.16`, `disorder25`, and `use,15`. The Lancet converter prefers longer numeric citation matches first, preventing two-digit references from being split into one-digit fields. Plain-text rescue also protects hard-coded non-reference vocabularies: ICD-10 code prefixes (`E14–E10`, `I14–I16`, `I11`), air-pollution metrics (`PM10`, `PM2.5`/`PM2·5`, `NO2`, `SO2`, `O3`, `CO2`), and chemical element/isotope tokens (`C14`, `Na24`, `Fe59`, `I131`).
+- `[1]`, `[1,2,5]`, `[1–3,5]`
+- `(1)`, `(1, 2)`
+- full-width punctuation variants
+- true superscript numeric citations
+- `(Smith, 2020; Jones, 2021)`
+- `Smith et al. (2020)` and corresponding Korean narrative author-year patterns
+- EndNote temporary citations such as `{Smith, 2020 #15}`
+- citation text split across adjacent Word runs
+- citations in the main document, tables, headers, footers, footnotes, endnotes, comments, glossary parts, and text boxes when represented as WordprocessingML paragraphs
 
-```bash
-python3 endnote-fieldcode-converter/scripts/endnote_lancet_superscript_converter.py \
-  -i manuscript.docx \
-  -o manuscript_EndNote.docx
-```
+Existing EndNote fields are detected and not nested again. Text in deleted tracked-change markup or hidden text is not treated as an ordinary visible citation.
 
-By default, the script converts only citation numbers that are found in the parsed reference list. This reduces accidental conversion of bracketed numbers that are not citations, such as years or scale scores.
+## Reference handling
 
-To force conversion of all numeric bracket patterns, use:
+A reference section is detected under headings such as `References`, `Reference`, `Bibliography`, or `참고문헌`. Explicit bracketed or dotted numbering is preferred. The parser extracts, where available:
 
-```bash
---convert-unknown-citations
-```
+- authors
+- year
+- title
+- journal or book title
+- publisher
+- volume, issue, and pages
+- DOI
+- PMID
+- URL
+- original formatted reference text
 
-## Expected manuscript format
+External metadata is matched first by DOI or PMID, then conservatively by title and author/year. Ambiguous matches are reported rather than guessed.
 
-The manuscript should include a references section with a clear heading such as `References`, `Reference`, or `Bibliography`.
+## Preservation and validation
 
-Example:
+Before a final DOCX is committed, the converter checks:
 
-```text
-References
-[1] Smith J, Doe A. Example article title. Example Journal. 2020;12(3):45-50.
-[2] Kim H, Lee S. Another article. Journal Name. 2021;7:100-110.
-```
+- visible text equality before and after conversion
+- per-character run-property equality for visible result text
+- balanced Word field begin/separate/end markers
+- decodable `w:fldData` payloads and valid EndNote XML records
+- ZIP integrity and XML parseability
+- reopening and revalidating the staging DOCX
+- unchanged ZIP members retaining their original byte hashes
+- absence of unresolved items in strict mode
 
-In-text citations should appear before the reference section:
-
-```text
-Previous studies reported similar findings [1]. The evidence is mixed [1,2] and has expanded recently [3-5].
-```
-
-## Output
-
-The output `.docx` preserves visible numeric citations while replacing their underlying Word XML with EndNote field-code structures:
-
-```text
-w:fldChar begin
-w:instrText ADDIN EN.CITE ...
-w:fldChar separate
-visible citation text, for example [1]
-w:fldChar end
-```
-
-The reference list is replaced by an `ADDIN EN.REFLIST` field unless `--keep-reference-text` is used.
+The output is written to a staging file first and then atomically moved into place. `--in-place` is available only explicitly and creates a `.pre-endnote.bak` backup after staging validation.
 
 ## Command-line options
 
-| Option | Description |
-|---|---|
-| `-i`, `--input` | Input DOCX path |
-| `-o`, `--output` | Output DOCX path. Defaults to `input_EndNote.docx` |
-| `--skip-crossref` | Skip CrossRef DOI lookup. This is the fastest fully offline mode |
-| `--offline` | Alias for `--skip-crossref` |
-| `--dry-run` | Parse and validate without writing output |
-| `--convert-unknown-citations` | Convert numeric brackets even if the citation number is not found in the reference list |
-| `--keep-reference-text` | Keep the original plain-text reference entries after inserting the EndNote bibliography field |
-
-## Validation checklist
-
-After conversion, inspect the console output. A successful conversion should report:
-
-- references found and parsed;
-- converted citation count greater than zero;
-- balanced Word field markers;
-- output file written.
-
-Treat these as issues requiring manual review:
-
-- `Field markers balanced: no`
-- `Parsed references: 0`
-- `Converted citations: 0` when the manuscript visibly contains `[N]` citations
-- many `Unparsed reference` warnings
-- many `Skipped citation` warnings for numbers that should exist in the reference list
-
-## Limitations
-
-- The reference parser is heuristic and may not fully parse every journal style.
-- EndNote must be installed in Microsoft Word to fully update, format, and manage the resulting fields.
-- The script creates a traveling-library style XML payload from parsed reference text. It does not connect to a user's local EndNote library.
-- CrossRef lookup may improve DOI and metadata fields, but it requires internet access and can fail for ambiguous titles.
-- Complex citations inside Word text boxes, comments, footnotes, headers, or tracked changes may require additional OOXML handling.
-
-## Suggested GitHub repository description
-
 ```text
-ChatGPT Skill and Python script for converting plain-text numeric citations in DOCX manuscripts into EndNote field codes.
+-i, --input PATH              input DOCX
+-o, --output PATH             output DOCX; default: *_EndNote.docx
+--report PATH                 JSON analysis/conversion report
+--analyze                     analyze only; do not write a DOCX
+--strict                      block output if any unresolved or unsafe item remains
+--mapping PATH                manual mapping JSON or prior report
+--ignore-mapping-hash         deliberately use a mapping made for another DOCX
+--metadata PATH               RIS, ENW, BibTeX, JSON, or CSL-JSON; repeatable
+--stories all|main            process all Word story parts or main document only
+--citation-style MODE         auto|all|lancet|numeric|author-year|temporary
+--bibliography wrap|keep|none wrap existing bibliography, retain it unfielded, or skip
+--overwrite                   replace an existing output or backup
+--in-place                    replace input after validation and create backup
 ```
 
-## Suggested GitHub topics
+Run `python endnote_docx.py --help` for the authoritative option list.
+
+## Repository layout
 
 ```text
-endnote, docx, word, references, citations, manuscript, biomedical-writing, chatgpt-skill, ooxml, crossref
+.
+├── endnote_docx.py                         # hardened converter
+├── requirements-hardened.txt
+├── QUICKSTART_KO.md
+├── MANUAL_MAPPING_KO.md
+├── WORD_ENDNOTE_ACCEPTANCE_CHECKLIST_KO.md
+├── BUILD_VERIFICATION.md
+├── CHANGELOG_HARDENED.md
+├── manual-mapping.schema.json
+├── examples/
+│   └── manual-mapping.example.json
+├── tests/
+│   └── test_hardened_converter.py
+└── endnote-fieldcode-converter/            # original Skill and legacy utilities
+    └── scripts/
+        └── endnote_docx.py                  # compatibility launcher to root converter
+```
+
+## Important boundary
+
+The converter can always reach a deterministic outcome for an ordinary, readable, unsigned DOCX by either automatic mapping or explicit manual mapping. It intentionally does not claim that every document can be converted without review. Structurally corrupt, encrypted, or digitally signed packages are blocked; a working unsigned copy is required. Citations whose exact text range cannot be isolated safely are also blocked in strict mode rather than converted destructively.
+
+Microsoft Word and the proprietary EndNote CWYW add-in are still required for the final application-level acceptance test, including opening the document, editing one citation, and running "Update Citations and Bibliography". Use `WORD_ENDNOTE_ACCEPTANCE_CHECKLIST_KO.md` for that test.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+A reproducible verification wrapper is also included:
+
+```bash
+python verify_hardened_build.py
 ```
 
 ## License
 
-This project is released under the MIT License. See [LICENSE](LICENSE).
-
-## Keywords / Search Terms
-
-`endnote` `zotero` `citation-manager` `reference-manager` `docx` `microsoft-word`
-`traveling-library` `addin-en-cite` `addin-en-reflist` `field-code`
-`crossref-api` `doi-lookup` `manuscript` `academic-writing` `biomedical`
-`vancouver-style` `citation-converter` `plain-text-citations`
-`zotero-to-endnote` `word-field-codes`
+MIT. See `LICENSE`.

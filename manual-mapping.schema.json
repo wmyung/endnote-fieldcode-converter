@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.example/endnote-fieldcode-converter/manual-mapping.schema.json",
+  "title": "EndNote DOCX manual mapping",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "version": {"type": ["integer", "string"]},
+    "document_sha256": {"type": "string", "pattern": "^[0-9a-fA-F]{64}$"},
+    "reference_section": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "heading_paragraph_index": {"type": "integer", "minimum": 0}
+      }
+    },
+    "reference_overrides": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/reference"}
+    },
+    "additional_references": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/reference"}
+    },
+    "citation_mappings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/citationMapping"}
+    }
+  },
+  "$defs": {
+    "authorObject": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "family": {"type": "string"},
+        "given": {"type": "string"},
+        "last": {"type": "string"},
+        "first": {"type": "string"}
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "num": {"type": "integer", "minimum": 1},
+        "number": {"type": "integer", "minimum": 1},
+        "citation_number": {"type": "integer", "minimum": 1},
+        "raw_text": {"type": "string"},
+        "formatted": {"type": "string"},
+        "ref_type": {"type": "string"},
+        "type": {"type": "string"},
+        "authors": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "array", "items": {"oneOf": [{"type": "string"}, {"$ref": "#/$defs/authorObject"}]}}
+          ]
+        },
+        "author": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "array", "items": {"oneOf": [{"type": "string"}, {"$ref": "#/$defs/authorObject"}]}}
+          ]
+        },
+        "title": {"type": "string"},
+        "journal": {"type": "string"},
+        "container-title": {"type": "string"},
+        "book_title": {"type": "string"},
+        "publisher": {"type": "string"},
+        "year": {"type": ["string", "integer"]},
+        "year_suffix": {"type": "string"},
+        "volume": {"type": ["string", "integer"]},
+        "issue": {"type": ["string", "integer"]},
+        "pages": {"type": "string"},
+        "page": {"type": "string"},
+        "doi": {"type": "string"},
+        "DOI": {"type": "string"},
+        "pmid": {"type": ["string", "integer"]},
+        "PMID": {"type": ["string", "integer"]},
+        "url": {"type": "string"},
+        "URL": {"type": "string"},
+        "record_number": {"type": ["string", "integer"]},
+        "id": {"type": ["string", "integer"]}
+      }
+    },
+    "citationMapping": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "candidate_id": {"type": "string"},
+        "part": {"type": "string"},
+        "paragraph_index": {"type": "integer", "minimum": 0},
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1},
+        "text": {"type": "string"},
+        "style": {"type": "string"},
+        "reference_numbers": {
+          "type": "array",
+          "items": {"type": "integer", "minimum": 1}
+        },
+        "action": {"type": "string", "enum": ["map", "ignore", "skip"]},
+        "reason": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"action": {"const": "map"}}},
+          "then": {"required": ["reference_numbers"]}
+        }
+      ]
+    }
+  }
+}
