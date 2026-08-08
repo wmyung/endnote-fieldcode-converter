@@ -12,6 +12,14 @@ This repository can be provided as a source/skill link to your own Codex, Claude
 
 The agent should work on a copy, analyze first, use explicit mappings for nonstandard ranges, convert in strict mode, and report any remaining unsafe range instead of claiming success.
 
+## EndNote Style Factory
+
+The `endnote-style-factory/` directory is a separately licensed AGPL-3.0-or-later component from the supplied `endnote-style-factory-1.0.0` release. It extracts evidence-backed journal output-style rules, validates them deterministically, and creates blueprint, audit, preview, and seed-backed draft `.ens` artifacts. Its own `LICENSE`, `THIRD_PARTY_NOTICES.md`, tests, and build verification remain with the component.
+
+For the SNUMOOD web integration, the style factory uses the same accountable local-agent route as the DOCX converter: Spark Agents-A1 first, then Mac Pro DeepSeek automatically when the first route fails. The web server intentionally returns `blueprint_only` or non-native `draft` packages; a final verified `.ens` requires EndNote to open and re-save the file on a desktop installation.
+
+This repository can be provided as a source/skill link to Codex, Claude Code, and Hermes for both DOCX field conversion and journal-style construction.
+
 The hardened converter is the default entry point:
 
 ```bash
