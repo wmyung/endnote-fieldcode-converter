@@ -1,0 +1,1216 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "journal_name": "Journal of Example Medicine",
+    "style_name": "Journal of Example Medicine - Generated",
+    "publisher": null,
+    "issn": [],
+    "guideline_url": null,
+    "version_date": "2026-08-08"
+  },
+  "citation": {
+    "mode": "numeric",
+    "segments": [
+      {
+        "kind": "field",
+        "field": "Bibliography Number",
+        "text": "",
+        "prefix": "[",
+        "suffix": "]",
+        "font_style": "normal",
+        "text_case": "as_is",
+        "conditional": true,
+        "singular_text": null,
+        "plural_text": null,
+        "provenance": {
+          "confidence": 0.99,
+          "evidence": [
+            {
+              "source_id": "source-1",
+              "line_start": 2,
+              "line_end": 2,
+              "quote": "Citations in the text must be numbered consecutively in order of appearance and enclosed in square brackets.",
+              "supports": "square-bracket numeric citation"
+            }
+          ],
+          "inference": false,
+          "note": null
+        }
+      }
+    ],
+    "multiple_citation_delimiter": ", ",
+    "sort_keys": [],
+    "collapse_numeric_ranges": true,
+    "range_delimiter": "-",
+    "use_en_dash_for_ranges": false,
+    "disambiguate_add_names": false,
+    "disambiguate_add_initials": false,
+    "disambiguate_add_year_suffix": false,
+    "subsequent_citation_segments": [],
+    "author_style": {
+      "order": "family_given",
+      "initials": "compact",
+      "name_part_separator": " ",
+      "name_delimiter": ", ",
+      "last_name_delimiter": ", ",
+      "conjunction": "none",
+      "delimiter_precedes_last": "always",
+      "et_al_enabled": true,
+      "et_al_min_authors": 7,
+      "et_al_use_first": 6,
+      "et_al_text": "et al.",
+      "et_al_italic": false,
+      "uppercase_family": false,
+      "provenance": {
+        "confidence": 0.8,
+        "evidence": [
+          {
+            "source_id": "source-1",
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Write author names as surname followed by initials without periods; separate authors with a comma and a space.",
+            "supports": "citation name fallback"
+          }
+        ],
+        "inference": true,
+        "note": null
+      }
+    },
+    "provenance": {
+      "confidence": 0.99,
+      "evidence": [
+        {
+          "source_id": "source-1",
+          "line_start": 2,
+          "line_end": 2,
+          "quote": "Citations in the text must be numbered consecutively in order of appearance and enclosed in square brackets.",
+          "supports": "numeric order and brackets"
+        },
+        {
+          "source_id": "source-1",
+          "line_start": 3,
+          "line_end": 3,
+          "quote": "Separate nonconsecutive citation numbers with commas and compress three or more consecutive numbers with a hyphen.",
+          "supports": "delimiter and range collapse"
+        }
+      ],
+      "inference": false,
+      "note": null
+    }
+  },
+  "bibliography": {
+    "sort_keys": [],
+    "numbered": true,
+    "number_segments": [
+      {
+        "kind": "field",
+        "field": "Bibliography Number",
+        "text": "",
+        "prefix": "",
+        "suffix": ". ",
+        "font_style": "normal",
+        "text_case": "as_is",
+        "conditional": true,
+        "singular_text": null,
+        "plural_text": null,
+        "provenance": {
+          "confidence": 0.99,
+          "evidence": [
+            {
+              "source_id": "source-1",
+              "line_start": 4,
+              "line_end": 4,
+              "quote": "In the reference list, number entries in citation order using the form \"1. \".",
+              "supports": "reference numbering"
+            }
+          ],
+          "inference": false,
+          "note": null
+        }
+      }
+    ],
+    "hanging_indent": false,
+    "line_spacing": 1.0,
+    "space_after_entry_points": 0.0,
+    "title_case": "sentence",
+    "journal_name": "abbreviation_1",
+    "author_style": {
+      "order": "family_given",
+      "initials": "compact",
+      "name_part_separator": " ",
+      "name_delimiter": ", ",
+      "last_name_delimiter": ", ",
+      "conjunction": "none",
+      "delimiter_precedes_last": "always",
+      "et_al_enabled": true,
+      "et_al_min_authors": 7,
+      "et_al_use_first": 6,
+      "et_al_text": "et al.",
+      "et_al_italic": false,
+      "uppercase_family": false,
+      "provenance": {
+        "confidence": 0.99,
+        "evidence": [
+          {
+            "source_id": "source-1",
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "List all authors when there are six or fewer; for seven or more, list the first six followed by et al.",
+            "supports": "author truncation"
+          },
+          {
+            "source_id": "source-1",
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Write author names as surname followed by initials without periods; separate authors with a comma and a space.",
+            "supports": "name order, initials, and delimiter"
+          }
+        ],
+        "inference": false,
+        "note": null
+      }
+    },
+    "editor_style": {
+      "order": "family_given",
+      "initials": "compact",
+      "name_part_separator": " ",
+      "name_delimiter": ", ",
+      "last_name_delimiter": ", ",
+      "conjunction": "none",
+      "delimiter_precedes_last": "always",
+      "et_al_enabled": true,
+      "et_al_min_authors": 7,
+      "et_al_use_first": 6,
+      "et_al_text": "et al.",
+      "et_al_italic": false,
+      "uppercase_family": false,
+      "provenance": {
+        "confidence": 0.99,
+        "evidence": [
+          {
+            "source_id": "source-1",
+            "line_start": 5,
+            "line_end": 5,
+            "quote": "List all authors when there are six or fewer; for seven or more, list the first six followed by et al.",
+            "supports": "author truncation"
+          },
+          {
+            "source_id": "source-1",
+            "line_start": 6,
+            "line_end": 6,
+            "quote": "Write author names as surname followed by initials without periods; separate authors with a comma and a space.",
+            "supports": "name order, initials, and delimiter"
+          }
+        ],
+        "inference": false,
+        "note": null
+      }
+    },
+    "repeated_author": "repeat",
+    "repeated_author_text": "—",
+    "provenance": {
+      "confidence": 0.97,
+      "evidence": [
+        {
+          "source_id": "source-1",
+          "line_start": 4,
+          "line_end": 4,
+          "quote": "In the reference list, number entries in citation order using the form \"1. \".",
+          "supports": "numbered reference list"
+        },
+        {
+          "source_id": "source-1",
+          "line_start": 7,
+          "line_end": 7,
+          "quote": "Use abbreviated journal titles. Do not italicize journal titles.",
+          "supports": "journal abbreviation and typography"
+        },
+        {
+          "source_id": "source-1",
+          "line_start": 12,
+          "line_end": 12,
+          "quote": "Article and book titles must use sentence case.",
+          "supports": "title capitalization"
+        }
+      ],
+      "inference": false,
+      "note": null
+    }
+  },
+  "templates": [
+    {
+      "reference_type": "generic",
+      "segments": [
+        {
+          "kind": "field",
+          "field": "Author",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Title",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Year",
+          "text": "",
+          "prefix": "",
+          "suffix": ".",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        }
+      ],
+      "provenance": {
+        "confidence": 0.97,
+        "evidence": [
+          {
+            "source_id": "source-1",
+            "line_start": 8,
+            "line_end": 8,
+            "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+            "supports": "generic template"
+          }
+        ],
+        "inference": true,
+        "note": null
+      },
+      "notes": []
+    },
+    {
+      "reference_type": "journal_article",
+      "segments": [
+        {
+          "kind": "field",
+          "field": "Author",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Title",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Journal",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Year",
+          "text": "",
+          "prefix": "",
+          "suffix": ";",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Volume",
+          "text": "",
+          "prefix": "",
+          "suffix": "",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Issue",
+          "text": "",
+          "prefix": "(",
+          "suffix": ")",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Pages",
+          "text": "",
+          "prefix": ":",
+          "suffix": ".",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "DOI",
+          "text": "",
+          "prefix": " doi:",
+          "suffix": ".",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 8,
+                "line_end": 8,
+                "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        }
+      ],
+      "provenance": {
+        "confidence": 0.97,
+        "evidence": [
+          {
+            "source_id": "source-1",
+            "line_start": 8,
+            "line_end": 8,
+            "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+            "supports": "journal_article template"
+          }
+        ],
+        "inference": true,
+        "note": null
+      },
+      "notes": []
+    },
+    {
+      "reference_type": "book",
+      "segments": [
+        {
+          "kind": "field",
+          "field": "Author",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "Book: Smith AB. Methods in clinical research. 2nd ed. Seoul: Research Press; 2024.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Title",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "Book: Smith AB. Methods in clinical research. 2nd ed. Seoul: Research Press; 2024.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Edition",
+          "text": "",
+          "prefix": "",
+          "suffix": " ed. ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "Book: Smith AB. Methods in clinical research. 2nd ed. Seoul: Research Press; 2024.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Place Published",
+          "text": "",
+          "prefix": "",
+          "suffix": ": ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "Book: Smith AB. Methods in clinical research. 2nd ed. Seoul: Research Press; 2024.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Publisher",
+          "text": "",
+          "prefix": "",
+          "suffix": "; ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "Book: Smith AB. Methods in clinical research. 2nd ed. Seoul: Research Press; 2024.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Year",
+          "text": "",
+          "prefix": "",
+          "suffix": ".",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 9,
+                "line_end": 9,
+                "quote": "Book: Smith AB. Methods in clinical research. 2nd ed. Seoul: Research Press; 2024.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        }
+      ],
+      "provenance": {
+        "confidence": 0.97,
+        "evidence": [
+          {
+            "source_id": "source-1",
+            "line_start": 9,
+            "line_end": 9,
+            "quote": "Book: Smith AB. Methods in clinical research. 2nd ed. Seoul: Research Press; 2024.",
+            "supports": "book template"
+          }
+        ],
+        "inference": true,
+        "note": null
+      },
+      "notes": []
+    },
+    {
+      "reference_type": "book_section",
+      "segments": [
+        {
+          "kind": "field",
+          "field": "Author",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Book chapter: Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Title",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Book chapter: Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Editor",
+          "text": "",
+          "prefix": "In: ",
+          "suffix": ", ed. ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Book chapter: Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Book Title",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Book chapter: Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Place Published",
+          "text": "",
+          "prefix": "",
+          "suffix": ": ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Book chapter: Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Publisher",
+          "text": "",
+          "prefix": "",
+          "suffix": "; ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Book chapter: Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Year",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Book chapter: Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Pages",
+          "text": "",
+          "prefix": "p. ",
+          "suffix": ".",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 10,
+                "line_end": 10,
+                "quote": "Book chapter: Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        }
+      ],
+      "provenance": {
+        "confidence": 0.97,
+        "evidence": [
+          {
+            "source_id": "source-1",
+            "line_start": 10,
+            "line_end": 10,
+            "quote": "Book chapter: Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.",
+            "supports": "book_section template"
+          }
+        ],
+        "inference": true,
+        "note": null
+      },
+      "notes": []
+    },
+    {
+      "reference_type": "web_page",
+      "segments": [
+        {
+          "kind": "field",
+          "field": "Author",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Web page: World Health Organization. Mental health evidence portal. 2026. https://example.org/mental-health. Accessed August 8, 2026.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Title",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Web page: World Health Organization. Mental health evidence portal. 2026. https://example.org/mental-health. Accessed August 8, 2026.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Year",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Web page: World Health Organization. Mental health evidence portal. 2026. https://example.org/mental-health. Accessed August 8, 2026.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "URL",
+          "text": "",
+          "prefix": "",
+          "suffix": ". ",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Web page: World Health Organization. Mental health evidence portal. 2026. https://example.org/mental-health. Accessed August 8, 2026.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        },
+        {
+          "kind": "field",
+          "field": "Access Date",
+          "text": "",
+          "prefix": "Accessed ",
+          "suffix": ".",
+          "font_style": "normal",
+          "text_case": "as_is",
+          "conditional": true,
+          "singular_text": null,
+          "plural_text": null,
+          "provenance": {
+            "confidence": 0.97,
+            "evidence": [
+              {
+                "source_id": "source-1",
+                "line_start": 11,
+                "line_end": 11,
+                "quote": "Web page: World Health Organization. Mental health evidence portal. 2026. https://example.org/mental-health. Accessed August 8, 2026.",
+                "supports": "template segment"
+              }
+            ],
+            "inference": true,
+            "note": null
+          }
+        }
+      ],
+      "provenance": {
+        "confidence": 0.97,
+        "evidence": [
+          {
+            "source_id": "source-1",
+            "line_start": 11,
+            "line_end": 11,
+            "quote": "Web page: World Health Organization. Mental health evidence portal. 2026. https://example.org/mental-health. Accessed August 8, 2026.",
+            "supports": "web_page template"
+          }
+        ],
+        "inference": true,
+        "note": null
+      },
+      "notes": []
+    }
+  ],
+  "examples": [
+    {
+      "reference_type": "journal_article",
+      "fields": {
+        "Author": "Kim, Min J; Lee, Sara; Park, John H",
+        "Title": "Clinical heterogeneity in mood disorders",
+        "Journal": "J Clin Res",
+        "Year": "2025",
+        "Volume": "42",
+        "Issue": "7",
+        "Pages": "123-131",
+        "DOI": "10.1000/jcr.2025.001"
+      },
+      "expected_text": "Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+      "expected_html": null,
+      "evidence": {
+        "source_id": "source-1",
+        "line_start": 8,
+        "line_end": 8,
+        "quote": "Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.",
+        "supports": "journal article example"
+      }
+    },
+    {
+      "reference_type": "book",
+      "fields": {
+        "Author": "Smith, Anna B",
+        "Title": "Methods in clinical research",
+        "Edition": "2nd",
+        "Place Published": "Seoul",
+        "Publisher": "Research Press",
+        "Year": "2024"
+      },
+      "expected_text": "Smith AB. Methods in clinical research. 2nd ed. Seoul: Research Press; 2024.",
+      "expected_html": null,
+      "evidence": {
+        "source_id": "source-1",
+        "line_start": 9,
+        "line_end": 9,
+        "quote": "Book: Smith AB. Methods in clinical research. 2nd ed. Seoul: Research Press; 2024.",
+        "supports": "book example"
+      }
+    },
+    {
+      "reference_type": "book_section",
+      "fields": {
+        "Author": "Jones, Robert",
+        "Title": "Latent profile analysis",
+        "Editor": "Brown, Emily",
+        "Book Title": "Advanced psychiatric statistics",
+        "Place Published": "New York",
+        "Publisher": "Academic Press",
+        "Year": "2023",
+        "Pages": "55-78"
+      },
+      "expected_text": "Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.",
+      "expected_html": null,
+      "evidence": {
+        "source_id": "source-1",
+        "line_start": 10,
+        "line_end": 10,
+        "quote": "Book chapter: Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.",
+        "supports": "book chapter example"
+      }
+    },
+    {
+      "reference_type": "web_page",
+      "fields": {
+        "Author": [
+          {
+            "literal": "World Health Organization"
+          }
+        ],
+        "Title": "Mental health evidence portal",
+        "Year": "2026",
+        "URL": "https://example.org/mental-health",
+        "Access Date": "August 8, 2026"
+      },
+      "expected_text": "World Health Organization. Mental health evidence portal. 2026. https://example.org/mental-health. Accessed August 8, 2026.",
+      "expected_html": null,
+      "evidence": {
+        "source_id": "source-1",
+        "line_start": 11,
+        "line_end": 11,
+        "quote": "Web page: World Health Organization. Mental health evidence portal. 2026. https://example.org/mental-health. Accessed August 8, 2026.",
+        "supports": "web page example"
+      }
+    }
+  ],
+  "unresolved": [],
+  "assumptions": [
+    "Generic template is a conservative fallback inferred from the supplied examples."
+  ],
+  "source_hashes": []
+}

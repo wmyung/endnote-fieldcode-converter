@@ -1,64 +1,229 @@
 ---
 name: endnote-fieldcode-converter
-description: Convert plain-text citations and a reference list in DOCX manuscripts into conservatively validated EndNote-compatible Word fields, with manual mapping for ambiguous cases.
+description: Convert plain-text citations and reference lists in DOCX manuscripts into preservation-first EndNote-compatible Word fields, generate EndNote XML/ENW/RIS library transfer files, and bundle all validated outputs in one ZIP. Use for numeric, superscript, author-year, narrative, or EndNote temporary citations; for XML/RIS/ENW/BibTeX/CSL-JSON enrichment; and for deterministic manual mapping when automatic matching is ambiguous.
 ---
 
-# EndNote Field Code Converter
+# EndNote Field Code Converter 2.1
 
-Use the hardened root converter through the compatibility launcher:
+## Purpose
+
+Use the bundled hardened converter for DOCX manuscripts that contain visible citations and bibliographic references but do not yet contain usable EndNote Cite While You Write fields.
+
+The converter creates:
+
+- outer `ADDIN EN.CITE` fields;
+- Base64 `w:fldData` containing `<EndNote><Cite>...<record>...`;
+- nested `ADDIN EN.CITE.DATA` fields;
+- optional `ADDIN EN.REFLIST` around a structurally safe reference-list range;
+- EndNote Generated XML;
+- EndNote Import tagged text with an `.enw` extension;
+- RIS;
+- a verified package ZIP containing the DOCX, report, library transfer files, import guide, and SHA-256 manifest.
+
+It preserves the original visible citation text. It does not reformat the manuscript to a journal style by itself.
+
+## Required entry point
+
+Run the hardened script from this skill directory:
 
 ```bash
-python scripts/endnote_docx.py -i manuscript.docx --analyze --strict --report manuscript.endnote-analysis.json
-python scripts/endnote_docx.py -i manuscript.docx -o manuscript_EndNote.docx --strict --report manuscript.endnote-report.json
+python scripts/endnote_converter.py manuscript.docx
 ```
 
-The launcher resolves the repository root and executes `endnote_docx.py` version `2.0.2-hardened`.
+Equivalent entry point:
 
-## Required workflow
+```bash
+python scripts/endnote_docx.py manuscript.docx
+```
 
-1. Work on a copy of the user's DOCX.
-2. Run `--analyze --strict` first for an unfamiliar manuscript.
-3. Inspect `counts.unresolved`, `issues`, the parsed references, and `manual_mapping_template`.
-4. When unresolved items remain, do not guess. Add RIS/ENW/BibTeX/JSON metadata or complete a manual mapping JSON.
-5. Convert with `--strict` so no unsafe or unresolved item can produce a new DOCX.
-6. Return the output DOCX and JSON report.
-7. State that Microsoft Word with EndNote CWYW must perform the final application-level acceptance test.
+Install the runtime dependency if needed:
 
-## Supported operations
+```bash
+python -m pip install -r requirements.txt
+```
 
-- Numeric citations in brackets or parentheses, ranges, full-width variants
-- True superscript numeric citations
-- Parenthetical and narrative author-year citations
-- EndNote temporary citations
-- Multiple citations in one paragraph and citation text split across runs
-- Main document, tables, headers, footers, footnotes, endnotes, comments, glossary/text boxes
-- RIS, ENW, BibTeX, JSON, and CSL-JSON metadata
-- Explicit manual mapping of unresolved candidates or exact nonstandard ranges
-- Safe bibliography wrapping with `ADDIN EN.REFLIST`
+Do not use `scripts/endnote_converter_legacy.py` for new conversions. It is retained only for historical comparison.
 
-## Safety rules
+## Default outputs
 
-- Never rewrite whole paragraphs merely to insert a citation field.
-- Never silently connect an ambiguous citation to a plausible reference.
-- Never use `--ignore-mapping-hash` unless the mapping/document equivalence has been independently verified.
-- Never overwrite the input without explicit `--in-place`; a validated backup must be created.
-- Treat `status=blocked`, unresolved citations, field-validation errors, or preservation errors as blocking.
-- Digitally signed, encrypted, or corrupt packages require an unsigned readable working copy.
-
-## Main options
+For `manuscript.docx`, strict conversion creates:
 
 ```text
---analyze
---strict
---mapping FILE
---metadata FILE        repeatable
---stories all|main
---citation-style auto|all|lancet|numeric|author-year|temporary
---bibliography wrap|keep|none
---in-place
---overwrite
+manuscript_EndNote.docx
+manuscript_EndNote.docx.report.json
+manuscript_EndNote_Library.xml
+manuscript_EndNote_Library.enw
+manuscript_EndNote_Library.ris
+manuscript_EndNote_Package.zip
 ```
 
-See the repository's `QUICKSTART_KO.md`, `MANUAL_MAPPING_KO.md`, and `WORD_ENDNOTE_ACCEPTANCE_CHECKLIST_KO.md`.
+Use the package ZIP when the user needs a single downloadable artifact containing both the converted manuscript and the library transfer files.
 
-Legacy converters remain available for highly specialized workflows, but the hardened converter is the default for new tasks.
+## Standard workflow
+
+1. Run analysis first when the citation style or reference section is uncertain.
+
+```bash
+python scripts/endnote_converter.py manuscript.docx --analyze-only
+```
+
+2. Review:
+   - `summary.unresolved_citations`;
+   - `references`;
+   - `citations`;
+   - `manual_mapping_template`;
+   - `library_exports.paths`;
+   - `bundle.path`;
+   - `warnings`.
+
+3. Run strict conversion. Strict mode is the default and does not write a DOCX, library file, or bundle when a candidate cannot be linked safely.
+
+```bash
+python scripts/endnote_converter.py manuscript.docx   -o manuscript_EndNote.docx
+```
+
+4. When bibliography text is incomplete, add exported metadata. The option is repeatable.
+
+```bash
+python scripts/endnote_converter.py manuscript.docx   --metadata existing_library.xml   --metadata references.ris   --metadata additions.bib   --metadata corrections.json
+```
+
+5. When automatic matching remains ambiguous, complete a manual mapping JSON from the report and rerun.
+
+```bash
+python scripts/endnote_converter.py manuscript.docx   --mapping mapping.json
+```
+
+6. Treat failed validation or unresolved citations as blocking for a final manuscript.
+
+7. Import `*_Library.xml` into EndNote with `EndNote Generated XML`, then open the DOCX in Word with EndNote CWYW and perform `references/word-endnote-acceptance-ko.md`.
+
+## Library output controls
+
+XML only:
+
+```bash
+python scripts/endnote_converter.py manuscript.docx --library-format xml
+```
+
+XML and RIS:
+
+```bash
+python scripts/endnote_converter.py manuscript.docx   --library-format xml   --library-format ris
+```
+
+Custom base path and bundle path:
+
+```bash
+python scripts/endnote_converter.py manuscript.docx   --library-base output/project_library   --bundle output/project_endnote_package.zip
+```
+
+Disable optional outputs:
+
+```bash
+python scripts/endnote_converter.py manuscript.docx --no-library-export
+python scripts/endnote_converter.py manuscript.docx --no-bundle
+```
+
+Never request `.enl`, `.enlx`, or `.enlp` as `--library-base`. The converter refuses those targets because a native EndNote library must be generated by EndNote itself.
+
+## Native library boundary
+
+A native EndNote desktop library consists of a same-name `.enl` file and `.Data` directory. This skill does not fabricate that proprietary database pair. It generates EndNote XML, which the user imports into a new EndNote library. EndNote then creates the native `.enl/.Data` pair.
+
+Do not claim that the XML itself is a native library. Do not claim that PDF attachments, groups, sync state, or original native record numbers are transferred unless they were separately verified.
+
+## Supported citation forms
+
+- `[1]`, `(1)`, `［1］`, `（1）`
+- `[1,2,5]`, `[1-3,5]`, full-width separators, and Unicode dashes
+- true superscript `1`, `1,2-4`
+- `(Smith, 2020)` and grouped author-year citations
+- `Smith et al. (2020)` and Korean narrative forms
+- `{Smith, 2020 #15}`
+- explicit ranges supplied in manual mapping JSON
+
+The detector skips existing Word fields, deleted tracked-change text, and hidden text. Ordinary year parentheticals are filtered conservatively.
+
+## Word regions handled
+
+The converter inspects WordprocessingML paragraphs in:
+
+- the main document;
+- table cells;
+- headers and footers;
+- footnotes and endnotes;
+- comments;
+- glossary parts;
+- text boxes nested in drawing/VML content.
+
+A citation that would require splitting a content control is rolled back at the paragraph level. In strict mode the output is blocked; in lenient mode the unsafe citation remains plain text and is reported.
+
+## Preservation and validation rules
+
+Before committing final paths, the converter verifies:
+
+- DOCX ZIP integrity and XML parseability;
+- exact visible text equality for every story paragraph;
+- character-by-character run-property equality;
+- no regression in pre-existing Word field nesting errors;
+- exact expected counts for `EN.CITE`, `EN.CITE.DATA`, and `EN.REFLIST`;
+- Base64 decoding and required EndNote XML record elements;
+- byte-identical payloads for every unmodified DOCX ZIP member;
+- successful staging DOCX reopen;
+- XML, ENW, and RIS round-trip count, title, year, DOI, PMID, explicit document-reference-number, and first-author equality;
+- canonical EndNote XML record order and field names;
+- package ZIP CRC, safe member paths, manifest completeness, member size, SHA-256, and `SHA256SUMS.txt` agreement;
+- rollback-capable commit of all final artifacts.
+
+Existing unrelated `w:fldData` is preserved and not misclassified as EndNote data. Multi-paragraph fields such as TOCs are treated as protected ranges.
+
+## Reference-list field safety
+
+`ADDIN EN.REFLIST` is inserted only when all reference paragraphs lie in one compatible Word container. A reference list split across different table cells is left visibly unchanged and no unsafe cross-cell field is created. Citation fields and standalone library exports are still generated.
+
+## Manual fallback
+
+The reliable fallback is explicit mapping:
+
+- add or correct reference records in `reference_overrides`;
+- bind a known paragraph/range to reference IDs in `citation_overrides`;
+- use `global_text_mappings` only when the same visible string always denotes the same record;
+- specify `reference_section` paragraph indices when the heading/range is nonstandard.
+
+See `references/manual-mapping-ko.md` and `schemas/manual-mapping.schema.json`.
+
+## Output policy
+
+- Default DOCX: `<input_stem>_EndNote.docx`
+- Default report: `<output>.report.json`
+- Default library base: `<output_stem>_Library`
+- Default package: `<output_stem>_Package.zip`
+- Existing outputs are not replaced without `--force`.
+- In-place conversion requires `--in-place` and creates `.pre-endnote.bak` unless `--no-backup` is supplied.
+- Analyze-only mode writes only the report.
+- Digitally signed DOCX packages are refused because any edit would invalidate the signature.
+
+## Compatibility flags
+
+The original handover flags `--skip-crossref`, `--offline`, and `--keep-reference-text` are accepted so old commands do not fail. Version 2.1 performs no network lookup and always preserves visible reference text.
+
+## Limits that must be stated accurately
+
+- The converter cannot edit an encrypted DOCX.
+- A digitally signed DOCX must be copied to an unsigned working document first.
+- Microsoft Word, EndNote Desktop, and CWYW are required for final proprietary importer/plugin acceptance.
+- Automatic bibliographic parsing is heuristic. Ambiguous matches must be resolved by metadata or mapping rather than guessed.
+- OOXML Strict documents are not a tested target; save an editable standard DOCX working copy first.
+- XML, ENW, and RIS do not carry PDF binaries, native groups, sync state, or preferences.
+- EndNote may assign new native record numbers during import.
+- Native EndNote `rec-number`, ENW Accession Number, and generic RIS `ID` are not treated as printed bibliography numbers unless an explicit converter/manual mapping marker establishes that relationship.
+
+## References
+
+- `references/usage.md`: commands and output interpretation
+- `references/endnote-library-outputs-ko.md`: XML, ENW, RIS, and package use
+- `references/validation.md`: automated and Word/EndNote checks
+- `references/manual-mapping-ko.md`: deterministic fallback
+- `references/word-endnote-acceptance-ko.md`: final acceptance checklist
+- `references/build-verification-ko.md`: release build and regression evidence

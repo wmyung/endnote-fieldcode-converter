@@ -1,0 +1,127 @@
+Schemas generated
+........................................................................ [ 67%]
+...................................                                      [100%]
+1.0.0
+                                                                                
+ Usage: python -m endnote_style_factory [OPTIONS] COMMAND [ARGS]...             
+                                                                                
+ Local-LLM assisted EndNote output-style builder.                               
+                                                                                
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --help          Show this message and exit.                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Commands ───────────────────────────────────────────────────────────────────╮
+│ version          Print the installed version.                                │
+│ serve            Start the local web interface.                              │
+│ ingest           Read a journal guideline into a numbered, hash-pinned       │
+│                  source document.                                            │
+│ extract          Use a local LLM to extract an evidence-backed style         │
+│                  specification.                                              │
+│ validate         Validate schema, provenance, templates, punctuation, and    │
+│                  supplied examples.                                          │
+│ inspect-ens      Inspect a seed style and verify a byte-exact                │
+│                  parse/serialize round-trip.                                 │
+│ scan-seeds       Rank installed EndNote styles as seed candidates.           │
+│ compile          Create a blueprint, draft .ens, or EndNote-native verified  │
+│                  style.                                                      │
+│ apply-overrides  Apply hash-pinned, auditable manual corrections to a style  │
+│                  specification.                                              │
+│ schema           Write the machine-readable JournalStyleSpec JSON Schema.    │
+│ doctor           Report local prerequisites without sending data to the      │
+│                  internet.                                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+                                                                                
+ Usage: python -m endnote_style_factory compile [OPTIONS] SPEC_JSON             
+                                                                                
+ Create a blueprint, draft .ens, or EndNote-native verified style.              
+                                                                                
+╭─ Arguments ──────────────────────────────────────────────────────────────────╮
+│ *    spec_json      FILE  [required]                                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --output-dir          -o      PATH                    [default:              │
+│                                                       endnote-style-output]  │
+│ --seed                        FILE                                           │
+│ --mode                        [strict_native|draft|b  [default:              │
+│                               lueprint_only]          strict_native]         │
+│ --endnote-executable          TEXT                                           │
+│ --help                                                Show this message and  │
+│                                                       exit.                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+                                                                                
+ Usage: python -m endnote_style_factory extract [OPTIONS] SOURCE_JSON           
+                                                                                
+ Use a local LLM to extract an evidence-backed style specification.             
+                                                                                
+╭─ Arguments ──────────────────────────────────────────────────────────────────╮
+│ *    source_json      FILE  [required]                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────╮
+│ --output            -o                 PATH               [default:          │
+│                                                           journal-style-spe… │
+│ --provider                             [ollama|openai_co  [default: ollama]  │
+│                                        mpatible|mock]                        │
+│ --base-url                             TEXT               [default:          │
+│                                                           http://127.0.0.1:… │
+│ --model                                TEXT                                  │
+│ --api-key                              TEXT               [env var:          │
+│                                                           ENSF_LLM_API_KEY]  │
+│ --allow-remote-en…                                        Permit a           │
+│                                                           public/non-local   │
+│                                                           LLM endpoint;      │
+│                                                           source text may    │
+│                                                           leave this machine │
+│ --strict                --no-strict                       [default: strict]  │
+│ --max-context-cha…                     INTEGER RANGE      [default: 48000]   │
+│                                        [4000<=x<=500000]                     │
+│ --help                                                    Show this message  │
+│                                                           and exit.          │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Sample E2E verified: 4/4 exact examples; draft and strict-mock paths pass
++ /opt/pyvenv/bin/python scripts/generate_schemas.py
++ /opt/pyvenv/bin/python -m compileall -q src tests scripts
++ node --check src/endnote_style_factory/static/app.js
++ /opt/pyvenv/bin/python -m pytest -q -p no:cacheprovider
++ /opt/pyvenv/bin/python -m endnote_style_factory version
++ /opt/pyvenv/bin/python -m endnote_style_factory --help
++ /opt/pyvenv/bin/python -m endnote_style_factory compile --help
++ /opt/pyvenv/bin/python -m endnote_style_factory extract --help
+Security source assertions passed
++ /opt/pyvenv/bin/python -c 
+import hashlib, json, tempfile, zipfile
+from pathlib import Path
+import endnote_style_factory.compiler as compiler_module
+from endnote_style_factory.compiler import compile_style
+from endnote_style_factory.ens.finalize import NativeVerification
+from endnote_style_factory.ens.style import EnsStyleDocument
+from endnote_style_factory.models import CompileRequest, JournalStyleSpec
+from endnote_style_factory.validator import validate_style_spec
+from tests.helpers import synthetic_ens_bytes
+root=Path.cwd()
+spec=JournalStyleSpec.model_validate_json((root/'examples/example-style-spec.json').read_text())
+report=validate_style_spec(spec, strict=True)
+assert report.passed and report.score == 1.0
+assert len(report.comparisons) == 4 and all(x.normalized_exact for x in report.comparisons)
+seed=EnsStyleDocument.from_bytes(synthetic_ens_bytes())
+patched,warnings=seed.patch(spec)
+assert patched.semantic_mismatches(spec) == []
+with tempfile.TemporaryDirectory() as td:
+    seed_path=Path(td)/'seed.ens'; seed_path.write_bytes(synthetic_ens_bytes())
+    draft=compile_style(CompileRequest(spec=spec,seed_ens_path=str(seed_path),output_dir=td,mode='draft',finalize_with_endnote=False))
+    assert draft.success and any(a.kind=='endnote_draft' for a in draft.artifacts)
+with tempfile.TemporaryDirectory() as td:
+    seed_path=Path(td)/'seed.ens'; seed_path.write_bytes(synthetic_ens_bytes())
+    compiler_module.finalize_with_endnote=lambda *args, **kwargs: NativeVerification(
+        attempted=True,opened=True,resaved=True,platform='test',application='test-double',
+        message='Injected native verification succeeded',details={'test_only': True}
+    )
+    strict=compile_style(CompileRequest(spec=spec,seed_ens_path=str(seed_path),output_dir=td,mode='strict_native',finalize_with_endnote=True))
+    assert strict.success and any(a.kind=='endnote_style' and a.verified for a in strict.artifacts)
+print('Sample E2E verified: 4/4 exact examples; draft and strict-mock paths pass')
+
+JSON documents parsed successfully
+Manifest not present yet; skipping manifest verification
+BUILD VERIFICATION PASSED

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "reference_overrides": [
+    {
+      "id": "smith2020",
+      "number": 1,
+      "rec_number": 1001,
+      "type": "journal_article",
+      "authors": [
+        {"family": "Smith", "given": "John"},
+        {"family": "Doe", "given": "Ann"}
+      ],
+      "year": "2020",
+      "title": "Example article title",
+      "container_title": "Example Journal",
+      "volume": "12",
+      "issue": "3",
+      "pages": "45-52",
+      "doi": "10.1000/example"
+    }
+  ],
+  "citation_overrides": [
+    {
+      "part": "word/document.xml",
+      "paragraph_index": 12,
+      "exact_text": "(Smith, 2020)",
+      "occurrence": 1,
+      "reference_ids": ["smith2020"]
+    }
+  ],
+  "global_text_mappings": {}
+}

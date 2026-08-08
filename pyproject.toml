@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "endnote-fieldcode-converter"
+version = "2.1.0"
+description = "Preservation-first DOCX-to-EndNote conversion with library transfer exports and verified bundles"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "EndNote Field Code Converter contributors"}]
+keywords = ["EndNote", "DOCX", "WordprocessingML", "citations", "references", "OOXML"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Text Processing :: Markup :: XML",
+]
+dependencies = ["lxml>=5.0.0,<7"]
+
+[project.optional-dependencies]
+test = ["python-docx>=1.1.0,<2", "jsonschema>=4.18,<5"]
+
+[project.scripts]
+endnote-docx = "endnote_hardened.core:cli"
+
+[tool.setuptools]
+packages = ["endnote_hardened"]

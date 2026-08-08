@@ -1,0 +1,12 @@
+Journal of Example Medicine reference instructions
+Citations in the text must be numbered consecutively in order of appearance and enclosed in square brackets.
+Separate nonconsecutive citation numbers with commas and compress three or more consecutive numbers with a hyphen.
+In the reference list, number entries in citation order using the form "1. ".
+List all authors when there are six or fewer; for seven or more, list the first six followed by et al.
+Write author names as surname followed by initials without periods; separate authors with a comma and a space.
+Use abbreviated journal titles. Do not italicize journal titles.
+Journal article: Kim MJ, Lee S, Park JH. Clinical heterogeneity in mood disorders. J Clin Res. 2025;42(7):123-131. doi:10.1000/jcr.2025.001.
+Book: Smith AB. Methods in clinical research. 2nd ed. Seoul: Research Press; 2024.
+Book chapter: Jones R. Latent profile analysis. In: Brown E, ed. Advanced psychiatric statistics. New York: Academic Press; 2023. p. 55-78.
+Web page: World Health Organization. Mental health evidence portal. 2026. https://example.org/mental-health. Accessed August 8, 2026.
+Article and book titles must use sentence case.

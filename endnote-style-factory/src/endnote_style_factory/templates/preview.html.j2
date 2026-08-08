@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ spec.metadata.style_name }} - 검증 미리보기</title>
+<style>
+:root { color-scheme: light; --ink:#17202a; --muted:#65717e; --line:#d9e0e7; --surface:#f6f8fa; --bad:#8a1c1c; --good:#155c35; }
+body { max-width: 1120px; margin: 0 auto; padding: 36px 28px 80px; font: 15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); }
+h1 { font-size: 28px; margin-bottom: 4px; } h2 { margin-top: 34px; border-bottom:1px solid var(--line); padding-bottom:8px; }
+.meta { color:var(--muted); } .score { font-size: 22px; font-weight: 700; color: {% if validation.passed %}var(--good){% else %}var(--bad){% endif %}; }
+.card { border:1px solid var(--line); border-radius:10px; padding:18px; margin:14px 0; background:white; }
+.reference { padding-left: 2em; text-indent: -2em; font-family: Georgia,"Times New Roman",serif; font-size:16px; }
+table { border-collapse:collapse; width:100%; } th,td { border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top; }
+code,pre { background:var(--surface); border-radius:5px; } code { padding:2px 5px; } pre { padding:12px; overflow:auto; }
+.severity-blocker,.severity-error { color:var(--bad); font-weight:650; } .severity-warning { color:#815b00; }
+</style>
+</head>
+<body>
+<h1>{{ spec.metadata.style_name }}</h1>
+<div class="meta">대상 저널: {{ spec.metadata.journal_name }} · 생성 시각: {{ generated_at }}</div>
+<p class="score">검증 점수 {{ "%.1f"|format(validation.score * 100) }} / 100 · {% if validation.passed %}통과{% else %}차단{% endif %}</p>
+
+<h2>본문 인용</h2>
+<div class="card"><div class="reference">{{ citation.html | safe }}</div></div>
+
+<h2>참고문헌 유형별 미리보기</h2>
+{% for row in rows %}
+<div class="card">
+<strong>{{ row.reference_type }}</strong>
+<div class="reference">{{ row.html | safe }}</div>
+<details><summary>시험 레코드</summary><pre>{{ row.record | tojson(indent=2) }}</pre></details>
+</div>
+{% endfor %}
+
+<h2>검증 결과</h2>
+<table>
+<thead><tr><th>심각도</th><th>코드</th><th>내용</th><th>경로</th></tr></thead>
+<tbody>
+{% for finding in validation.findings %}
+<tr><td class="severity-{{ finding.severity }}">{{ finding.severity }}</td><td><code>{{ finding.code }}</code></td><td>{{ finding.message }}</td><td>{{ finding.path or "" }}</td></tr>
+{% endfor %}
+</tbody>
+</table>
+
+{% if validation.comparisons %}
+<h2>원문 예시 회귀시험</h2>
+<table><thead><tr><th>유형</th><th>유사도</th><th>기대값</th><th>렌더링</th></tr></thead><tbody>
+{% for item in validation.comparisons %}
+<tr><td>{{ item.reference_type }}</td><td>{{ "%.3f"|format(item.similarity) }}</td><td>{{ item.expected }}</td><td>{{ item.rendered }}</td></tr>
+{% endfor %}
+</tbody></table>
+{% endif %}
+</body></html>

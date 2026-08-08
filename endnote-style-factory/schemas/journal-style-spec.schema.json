@@ -1,0 +1,766 @@
+{
+  "$defs": {
+    "BibliographyStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "sort_keys": {
+          "items": {
+            "$ref": "#/$defs/SortKey"
+          },
+          "title": "Sort Keys",
+          "type": "array"
+        },
+        "numbered": {
+          "default": false,
+          "title": "Numbered",
+          "type": "boolean"
+        },
+        "number_segments": {
+          "items": {
+            "$ref": "#/$defs/TemplateSegment"
+          },
+          "title": "Number Segments",
+          "type": "array"
+        },
+        "hanging_indent": {
+          "default": false,
+          "title": "Hanging Indent",
+          "type": "boolean"
+        },
+        "line_spacing": {
+          "default": 1.0,
+          "maximum": 5.0,
+          "minimum": 0.5,
+          "title": "Line Spacing",
+          "type": "number"
+        },
+        "space_after_entry_points": {
+          "default": 0.0,
+          "maximum": 72.0,
+          "minimum": 0.0,
+          "title": "Space After Entry Points",
+          "type": "number"
+        },
+        "title_case": {
+          "$ref": "#/$defs/TextCase",
+          "default": "as_is"
+        },
+        "journal_name": {
+          "default": "full",
+          "enum": [
+            "full",
+            "abbreviation_1",
+            "abbreviation_2",
+            "abbreviation_3"
+          ],
+          "title": "Journal Name",
+          "type": "string"
+        },
+        "author_style": {
+          "$ref": "#/$defs/NameStyle"
+        },
+        "editor_style": {
+          "$ref": "#/$defs/NameStyle"
+        },
+        "repeated_author": {
+          "default": "repeat",
+          "enum": [
+            "repeat",
+            "omit",
+            "dash"
+          ],
+          "title": "Repeated Author",
+          "type": "string"
+        },
+        "repeated_author_text": {
+          "default": "—",
+          "title": "Repeated Author Text",
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "title": "BibliographyStyle",
+      "type": "object"
+    },
+    "CitationMode": {
+      "enum": [
+        "numeric",
+        "author_date",
+        "note",
+        "label",
+        "unknown"
+      ],
+      "title": "CitationMode",
+      "type": "string"
+    },
+    "CitationStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/CitationMode",
+          "default": "unknown"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/TemplateSegment"
+          },
+          "title": "Segments",
+          "type": "array"
+        },
+        "multiple_citation_delimiter": {
+          "default": ", ",
+          "title": "Multiple Citation Delimiter",
+          "type": "string"
+        },
+        "sort_keys": {
+          "items": {
+            "$ref": "#/$defs/SortKey"
+          },
+          "title": "Sort Keys",
+          "type": "array"
+        },
+        "collapse_numeric_ranges": {
+          "default": false,
+          "title": "Collapse Numeric Ranges",
+          "type": "boolean"
+        },
+        "range_delimiter": {
+          "default": "-",
+          "title": "Range Delimiter",
+          "type": "string"
+        },
+        "use_en_dash_for_ranges": {
+          "default": false,
+          "title": "Use En Dash For Ranges",
+          "type": "boolean"
+        },
+        "disambiguate_add_names": {
+          "default": false,
+          "title": "Disambiguate Add Names",
+          "type": "boolean"
+        },
+        "disambiguate_add_initials": {
+          "default": false,
+          "title": "Disambiguate Add Initials",
+          "type": "boolean"
+        },
+        "disambiguate_add_year_suffix": {
+          "default": false,
+          "title": "Disambiguate Add Year Suffix",
+          "type": "boolean"
+        },
+        "subsequent_citation_segments": {
+          "items": {
+            "$ref": "#/$defs/TemplateSegment"
+          },
+          "title": "Subsequent Citation Segments",
+          "type": "array"
+        },
+        "author_style": {
+          "$ref": "#/$defs/NameStyle"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "title": "CitationStyle",
+      "type": "object"
+    },
+    "EndNoteField": {
+      "enum": [
+        "Reference Type",
+        "Author",
+        "Year",
+        "Title",
+        "Pages",
+        "Secondary Title",
+        "Journal",
+        "Book Title",
+        "Volume",
+        "Issue",
+        "Number",
+        "Number of Volumes",
+        "Secondary Author",
+        "Editor",
+        "Place Published",
+        "Publisher",
+        "Subsidiary Author",
+        "Translator",
+        "Edition",
+        "Type of Work",
+        "Date",
+        "Abstract",
+        "Label",
+        "URL",
+        "Tertiary Title",
+        "Tertiary Author",
+        "Notes",
+        "ISBN/ISSN",
+        "Short Title",
+        "Section",
+        "DOI",
+        "Access Date",
+        "Bibliography Number",
+        "Citation",
+        "Pages Cited",
+        "Record Number"
+      ],
+      "title": "EndNoteField",
+      "type": "string"
+    },
+    "EvidenceSpan": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "default": "source-1",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "line_start": {
+          "minimum": 1,
+          "title": "Line Start",
+          "type": "integer"
+        },
+        "line_end": {
+          "minimum": 1,
+          "title": "Line End",
+          "type": "integer"
+        },
+        "quote": {
+          "maxLength": 1200,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "supports": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Supports",
+          "type": "string"
+        }
+      },
+      "required": [
+        "line_start",
+        "line_end",
+        "quote",
+        "supports"
+      ],
+      "title": "EvidenceSpan",
+      "type": "object"
+    },
+    "ExampleRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_type": {
+          "$ref": "#/$defs/ReferenceType"
+        },
+        "fields": {
+          "additionalProperties": true,
+          "title": "Fields",
+          "type": "object"
+        },
+        "expected_text": {
+          "title": "Expected Text",
+          "type": "string"
+        },
+        "expected_html": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Html"
+        },
+        "evidence": {
+          "$ref": "#/$defs/EvidenceSpan"
+        }
+      },
+      "required": [
+        "reference_type",
+        "fields",
+        "expected_text",
+        "evidence"
+      ],
+      "title": "ExampleRecord",
+      "type": "object"
+    },
+    "FontStyle": {
+      "enum": [
+        "normal",
+        "italic",
+        "bold",
+        "bold_italic",
+        "underline",
+        "superscript",
+        "subscript"
+      ],
+      "title": "FontStyle",
+      "type": "string"
+    },
+    "JournalMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "journal_name": {
+          "title": "Journal Name",
+          "type": "string"
+        },
+        "style_name": {
+          "title": "Style Name",
+          "type": "string"
+        },
+        "publisher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Publisher"
+        },
+        "issn": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Issn",
+          "type": "array"
+        },
+        "guideline_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Guideline Url"
+        },
+        "version_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version Date"
+        }
+      },
+      "required": [
+        "journal_name",
+        "style_name"
+      ],
+      "title": "JournalMetadata",
+      "type": "object"
+    },
+    "NameStyle": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "default": "family_given",
+          "enum": [
+            "family_given",
+            "given_family",
+            "family_only"
+          ],
+          "title": "Order",
+          "type": "string"
+        },
+        "initials": {
+          "default": "compact",
+          "enum": [
+            "full",
+            "spaced_with_periods",
+            "compact_with_periods",
+            "spaced",
+            "compact",
+            "none"
+          ],
+          "title": "Initials",
+          "type": "string"
+        },
+        "name_part_separator": {
+          "default": ", ",
+          "title": "Name Part Separator",
+          "type": "string"
+        },
+        "name_delimiter": {
+          "default": ", ",
+          "title": "Name Delimiter",
+          "type": "string"
+        },
+        "last_name_delimiter": {
+          "default": ", ",
+          "title": "Last Name Delimiter",
+          "type": "string"
+        },
+        "conjunction": {
+          "default": "none",
+          "enum": [
+            "none",
+            "and",
+            "ampersand"
+          ],
+          "title": "Conjunction",
+          "type": "string"
+        },
+        "delimiter_precedes_last": {
+          "default": "always",
+          "enum": [
+            "always",
+            "never",
+            "contextual"
+          ],
+          "title": "Delimiter Precedes Last",
+          "type": "string"
+        },
+        "et_al_enabled": {
+          "default": false,
+          "title": "Et Al Enabled",
+          "type": "boolean"
+        },
+        "et_al_min_authors": {
+          "anyOf": [
+            {
+              "maximum": 999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Et Al Min Authors"
+        },
+        "et_al_use_first": {
+          "anyOf": [
+            {
+              "maximum": 999,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Et Al Use First"
+        },
+        "et_al_text": {
+          "default": "et al.",
+          "title": "Et Al Text",
+          "type": "string"
+        },
+        "et_al_italic": {
+          "default": false,
+          "title": "Et Al Italic",
+          "type": "boolean"
+        },
+        "uppercase_family": {
+          "default": false,
+          "title": "Uppercase Family",
+          "type": "boolean"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "title": "NameStyle",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/EvidenceSpan"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "inference": {
+          "default": false,
+          "title": "Inference",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 800,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "confidence"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "ReferenceTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "reference_type": {
+          "$ref": "#/$defs/ReferenceType"
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/TemplateSegment"
+          },
+          "minItems": 1,
+          "title": "Segments",
+          "type": "array"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "reference_type",
+        "segments"
+      ],
+      "title": "ReferenceTemplate",
+      "type": "object"
+    },
+    "ReferenceType": {
+      "enum": [
+        "generic",
+        "journal_article",
+        "book",
+        "book_section",
+        "edited_book",
+        "conference_paper",
+        "conference_proceedings",
+        "thesis",
+        "report",
+        "web_page",
+        "newspaper_article",
+        "magazine_article",
+        "preprint",
+        "dataset",
+        "software",
+        "patent",
+        "legal_case",
+        "bill",
+        "manuscript",
+        "personal_communication"
+      ],
+      "title": "ReferenceType",
+      "type": "string"
+    },
+    "SortDirection": {
+      "enum": [
+        "ascending",
+        "descending"
+      ],
+      "title": "SortDirection",
+      "type": "string"
+    },
+    "SortKey": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/EndNoteField"
+        },
+        "direction": {
+          "$ref": "#/$defs/SortDirection",
+          "default": "ascending"
+        }
+      },
+      "required": [
+        "field"
+      ],
+      "title": "SortKey",
+      "type": "object"
+    },
+    "TemplateSegment": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "default": "field",
+          "enum": [
+            "field",
+            "literal",
+            "line_break"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EndNoteField"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text": {
+          "default": "",
+          "title": "Text",
+          "type": "string"
+        },
+        "prefix": {
+          "default": "",
+          "title": "Prefix",
+          "type": "string"
+        },
+        "suffix": {
+          "default": "",
+          "title": "Suffix",
+          "type": "string"
+        },
+        "font_style": {
+          "$ref": "#/$defs/FontStyle",
+          "default": "normal"
+        },
+        "text_case": {
+          "$ref": "#/$defs/TextCase",
+          "default": "as_is"
+        },
+        "conditional": {
+          "default": true,
+          "title": "Conditional",
+          "type": "boolean"
+        },
+        "singular_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Singular Text"
+        },
+        "plural_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plural Text"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "title": "TemplateSegment",
+      "type": "object"
+    },
+    "TextCase": {
+      "enum": [
+        "as_is",
+        "sentence",
+        "title",
+        "lower",
+        "upper",
+        "small_caps"
+      ],
+      "title": "TextCase",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/JournalMetadata"
+    },
+    "citation": {
+      "$ref": "#/$defs/CitationStyle"
+    },
+    "bibliography": {
+      "$ref": "#/$defs/BibliographyStyle"
+    },
+    "templates": {
+      "items": {
+        "$ref": "#/$defs/ReferenceTemplate"
+      },
+      "minItems": 1,
+      "title": "Templates",
+      "type": "array"
+    },
+    "examples": {
+      "items": {
+        "$ref": "#/$defs/ExampleRecord"
+      },
+      "title": "Examples",
+      "type": "array"
+    },
+    "unresolved": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unresolved",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "source_hashes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Source Hashes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "metadata",
+    "citation",
+    "bibliography",
+    "templates"
+  ],
+  "title": "JournalStyleSpec",
+  "type": "object"
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EndNote Style Factory</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="eyebrow">LOCAL LLM · EVIDENCE-TRACEABLE · STRICT VALIDATION</div>
+    <h1>EndNote Style Factory</h1>
+    <p>저널 투고 규정과 참고문헌 예시를 분석하여 EndNote 출력 스타일 설계도와 검증된 <code>.ens</code>를 생성합니다.</p>
+  </div>
+  <div id="health" class="status neutral">서버 확인 중</div>
+</header>
+
+<main>
+  <section class="notice">
+    <strong>중요:</strong> 엄격 모드는 유효한 기존 <code>.ens</code>를 시드로 사용하고, 생성본을 설치된 EndNote가 직접 열어 다시 저장한 경우에만 최종 파일로 승인합니다. EndNote가 없거나 검증에 실패하면 초안만 남기고 최종 성공을 차단합니다.
+  </section>
+
+  <section class="card" id="step-source">
+    <div class="step-head"><span class="step-number">1</span><div><h2>저널 규정 입력</h2><p>URL, 붙여넣기, HTML, PDF/DOCX/TXT 파일을 사용할 수 있습니다.</p></div></div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-source="url">URL</button>
+      <button class="tab" data-source="text">텍스트</button>
+      <button class="tab" data-source="html">HTML</button>
+      <button class="tab" data-source="file">파일</button>
+    </div>
+    <div class="source-panel" data-panel="url">
+      <label>투고 규정 URL<input id="source-url" type="url" placeholder="https://journal.example.com/author-guidelines"></label>
+    </div>
+    <div class="source-panel hidden" data-panel="text">
+      <label>규정 및 참고문헌 예시<textarea id="source-text" rows="10" placeholder="References ..."></textarea></label>
+    </div>
+    <div class="source-panel hidden" data-panel="html">
+      <label>저장한 HTML 또는 HTML 조각<textarea id="source-html" rows="10" placeholder="<article>...</article>"></textarea></label>
+    </div>
+    <div class="source-panel hidden" data-panel="file">
+      <label class="file-box">PDF, DOCX, TXT, HTML<input id="source-file" type="file" accept=".pdf,.docx,.txt,.md,.html,.htm"></label>
+    </div>
+    <div class="actions">
+      <button id="load-example" class="secondary">내장 예시 불러오기</button>
+      <button id="ingest" class="primary">소스 읽기</button>
+    </div>
+    <div id="source-result" class="result hidden"></div>
+  </section>
+
+  <section class="card" id="step-llm">
+    <div class="step-head"><span class="step-number">2</span><div><h2>로컬 LLM 연결</h2><p>Ollama, LM Studio, llama.cpp 등 로컬 서버만 사용합니다.</p></div></div>
+    <div class="grid three">
+      <label>제공자<select id="llm-provider">
+        <option value="ollama">Ollama</option>
+        <option value="openai_compatible">OpenAI 호환 서버</option>
+        <option value="mock">Mock/회귀시험</option>
+      </select></label>
+      <label>기본 URL<input id="llm-base" value="http://127.0.0.1:11434"></label>
+      <label>모델<input id="llm-model" list="model-list" placeholder="예: qwen3:8b"><datalist id="model-list"></datalist></label>
+    </div>
+    <details class="advanced"><summary>고급 설정</summary>
+      <div class="grid three">
+        <label>API 키<input id="llm-key" type="password" autocomplete="off"></label>
+        <label>제한 시간(초)<input id="llm-timeout" type="number" value="180" min="5" max="1800"></label>
+        <label>최대 입력 문자<input id="llm-context" type="number" value="48000" min="4000" max="500000"></label>
+      </div>
+      <label class="inline-check remote-optin"><input id="llm-allow-remote" type="checkbox"> 공개·원격 LLM 주소 허용 — 선택하면 입력한 저널 규정이 외부 서버로 전송될 수 있습니다.</label>
+    </details>
+    <div class="actions">
+      <button id="models" class="secondary">모델 목록 확인</button>
+      <button id="extract" class="primary" disabled>규칙 추출</button>
+    </div>
+    <div id="llm-result" class="result hidden"></div>
+  </section>
+
+  <section class="card" id="step-review">
+    <div class="step-head"><span class="step-number">3</span><div><h2>규칙 검토 및 결정론적 검증</h2><p>LLM 결과는 그대로 파일로 만들지 않습니다. JSON 스키마, 근거 줄, 문장부호, 예시 재현성을 별도로 검사합니다.</p></div></div>
+    <label>JournalStyleSpec JSON<textarea id="spec-json" class="code-editor" rows="24" spellcheck="false" placeholder="규칙 추출 결과가 여기에 표시됩니다."></textarea></label>
+    <div class="actions">
+      <label class="inline-check"><input id="strict-validation" type="checkbox" checked> 엄격 검증</label>
+      <button id="format-json" class="secondary">JSON 정리</button>
+      <button id="validate" class="primary" disabled>검증 및 미리보기</button>
+    </div>
+    <div class="score-row hidden" id="score-row"><div><span id="score">0</span><small>/100</small></div><div id="pass-badge" class="status neutral">미검증</div></div>
+    <div id="findings" class="findings"></div>
+    <iframe id="preview-frame" title="출력 미리보기" class="preview hidden" sandbox></iframe>
+  </section>
+
+  <section class="card" id="step-compile">
+    <div class="step-head"><span class="step-number">4</span><div><h2>EndNote 스타일 생성</h2><p>검증된 시드의 알려지지 않은 바이너리 데이터를 보존한 채 필요한 규칙만 수정합니다.</p></div></div>
+    <div class="grid three">
+      <label>생성 모드<select id="compile-mode">
+        <option value="strict_native">엄격: EndNote 열기·재저장 필수</option>
+        <option value="draft">초안: 구조 자가검증까지만</option>
+        <option value="blueprint_only">설계도만 생성</option>
+      </select></label>
+      <label>시드 <code>.ens</code><input id="seed-file" type="file" accept=".ens"></label>
+      <label>EndNote 실행 파일(선택)<input id="endnote-executable" placeholder="자동 탐색"></label>
+    </div>
+    <div class="actions">
+      <button id="upload-seed" class="secondary">시드 검사·업로드</button>
+      <button id="compile" class="primary" disabled>스타일 패키지 생성</button>
+    </div>
+    <div id="seed-result" class="result hidden"></div>
+    <div id="compile-result" class="result hidden"></div>
+    <div id="downloads" class="downloads"></div>
+  </section>
+
+  <section class="card compact">
+    <h2>판정 기준</h2>
+    <div class="criteria">
+      <div><strong>근거 추적</strong><span>모든 핵심 규칙은 소스 줄과 인용문을 가져야 합니다.</span></div>
+      <div><strong>예시 회귀시험</strong><span>제공된 reference list 예시를 문장부호까지 재현합니다.</span></div>
+      <div><strong>바이너리 보존</strong><span>시드의 미해석 영역은 바이트 단위로 보존합니다.</span></div>
+      <div><strong>네이티브 승인</strong><span>엄격 모드는 EndNote가 직접 저장한 파일만 최종 승인합니다.</span></div>
+    </div>
+  </section>
+</main>
+<footer>EndNote Style Factory 1.0.0 · 로컬 실행 전용</footer>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

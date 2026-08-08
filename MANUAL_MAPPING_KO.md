@@ -1,176 +1,164 @@
-# EndNote 변환기 수동 매핑 지침
+# 수동 매핑 사용 지침
 
-## 1. 수동 매핑이 필요한 경우
+자동 변환은 잘못된 참고문헌 연결보다 미해결 상태를 우선합니다. strict 모드가 차단되면 JSON 보고서의 `manual_mapping_template`을 복사하여 수동 매핑 파일로 사용합니다.
 
-수동 매핑은 자동 추정이 위험한 경우에만 사용합니다.
-
-- 인용 번호가 참고문헌 목록에 없음
-- 동일 저자·연도 참고문헌이 둘 이상임
-- 본문 표기가 비표준이라 자동 탐지되지 않음
-- 참고문헌 항목이 불완전함
-- 자동 탐지된 토큰이 실제 인용이 아님
-
-가장 안전한 시작점은 `--analyze --strict`로 만든 JSON 보고서의 `manual_mapping_template`입니다. 이 템플릿에는 입력 DOCX의 SHA-256과 미해결 후보의 정확한 위치가 포함됩니다.
-
-## 2. 최상위 구조
+## 기본 구조
 
 ```json
 {
   "version": 1,
-  "document_sha256": "...",
-  "reference_section": {
-    "heading_paragraph_index": 42
-  },
-  "reference_overrides": {},
-  "additional_references": [],
-  "citation_mappings": []
+  "reference_section": {},
+  "reference_overrides": [],
+  "citation_overrides": [],
+  "global_text_mappings": {}
 }
 ```
 
-### `document_sha256`
-
-매핑이 생성된 원본 DOCX를 식별합니다. 값이 현재 입력 파일과 다르면 변환을 중단합니다.
-
-### `reference_section.heading_paragraph_index`
-
-자동으로 참고문헌 제목을 찾지 못한 경우 본문 `word/document.xml`에서 제목 문단의 0 기반 인덱스를 지정합니다.
-
-### `reference_overrides`
-
-문서에서 읽은 참고문헌 레코드의 값을 번호별로 덮어씁니다.
+## 1. 참고문헌 레코드 추가 또는 수정
 
 ```json
 {
-  "2": {
-    "title": "Corrected title",
-    "doi": "10.1000/corrected.2",
-    "pmid": "12345678"
+  "reference_overrides": [
+    {
+      "id": "smith2020",
+      "number": 1,
+      "rec_number": 1001,
+      "type": "journal_article",
+      "authors": [
+        {"family": "Smith", "given": "John"},
+        {"family": "Doe", "given": "Ann"}
+      ],
+      "year": "2020",
+      "title": "Example article title",
+      "container_title": "Example Journal",
+      "volume": "12",
+      "issue": "3",
+      "pages": "45-52",
+      "doi": "10.1000/example",
+      "pmid": "12345678",
+      "url": "https://example.org/article",
+      "raw_text": "Smith J, Doe A. Example article title..."
+    }
+  ]
+}
+```
+
+`id`는 수동 인용 연결에 사용하는 고유 문자열입니다. `number`는 원고의 참고문헌 번호, `rec_number`는 EndNote traveling-library 내부 레코드 번호입니다. 중복되지 않는 정수를 사용합니다.
+
+기존 문서 참고문헌과 `number`, `id`, DOI 중 하나가 일치하면 빈 필드를 보완합니다. 수동 레코드의 구조화 정보가 우선됩니다.
+
+## 2. 특정 문단의 특정 인용 연결
+
+```json
+{
+  "citation_overrides": [
+    {
+      "part": "word/document.xml",
+      "paragraph_index": 12,
+      "start": 48,
+      "end": 61,
+      "exact_text": "(Smith, 2020)",
+      "reference_ids": ["smith2020"]
+    }
+  ]
+}
+```
+
+- `part`: 보고서에 나온 Word story part 이름
+- `paragraph_index`: 해당 part에서 0부터 시작하는 문단 번호
+- `start`, `end`: 문단의 가시 텍스트 기준 0부터 시작하는 문자 범위
+- `exact_text`: 범위가 가리키는 문자열을 재확인하기 위한 값
+- `reference_ids`: 연결할 참고문헌 `id`, 번호 또는 `rec_number`
+
+`start`와 `end` 대신 문자열과 출현 순서를 사용할 수도 있습니다.
+
+```json
+{
+  "citation_overrides": [
+    {
+      "part": "word/document.xml",
+      "paragraph_index": 12,
+      "exact_text": "(Smith, 2020)",
+      "occurrence": 2,
+      "reference_ids": ["smith2020"]
+    }
+  ]
+}
+```
+
+## 3. 같은 인용 문자열을 문서 전체에서 동일하게 연결
+
+```json
+{
+  "global_text_mappings": {
+    "(Smith, 2020)": ["smith2020"],
+    "{Smith, 2020 #15}": ["smith2020"]
   }
 }
 ```
 
-### `additional_references`
+같은 문자열이 문서에서 항상 같은 참고문헌을 뜻할 때만 사용합니다. 동일한 표기가 문맥에 따라 다른 문헌을 가리킬 수 있으면 문단별 `citation_overrides`를 사용합니다.
 
-문서에 없거나 파싱되지 않은 레코드를 추가합니다.
-
-### `citation_mappings`
-
-자동 발견 후보를 매핑·제외하거나, 자동 탐지되지 않은 문자열 범위를 새 후보로 추가합니다.
-
-## 3. 참고문헌 레코드 필드
-
-지원 필드:
-
-```text
-num 또는 number 또는 citation_number
-raw_text 또는 formatted
-ref_type 또는 type
-authors 또는 author
-title
-journal 또는 container-title 또는 secondary-title
-book_title 또는 book-title
-publisher
-year 또는 issued.date-parts
-year_suffix
-volume
-issue
-pages 또는 page
-doi 또는 DOI
-pmid 또는 PMID
-url 또는 URL
-record_number 또는 id
-```
-
-저자는 문자열 배열이 가장 명확합니다.
-
-```json
-"authors": ["Smith J", "Doe A"]
-```
-
-CSL-JSON 형식도 허용됩니다.
-
-```json
-"author": [
-  {"family": "Smith", "given": "John"},
-  {"family": "Doe", "given": "Alice"}
-]
-```
-
-## 4. 자동 후보를 번호에 연결
-
-분석 보고서에 있는 `candidate_id`를 유지하고 `reference_numbers`만 채우는 방식이 가장 안전합니다.
+## 4. 하나의 인용에 여러 참고문헌 연결
 
 ```json
 {
-  "candidate_id": "cite-58df2101ea34a2",
-  "part": "word/document.xml",
-  "paragraph_index": 9,
-  "start": 17,
-  "end": 36,
-  "text": "(Smith et al., 2020)",
-  "reference_numbers": [4],
-  "action": "map"
+  "citation_overrides": [
+    {
+      "part": "word/document.xml",
+      "paragraph_index": 20,
+      "exact_text": "(Smith, 2020; Jones, 2021)",
+      "reference_ids": ["smith2020", "jones2021"]
+    }
+  ]
 }
 ```
 
-한 인용에 여러 문헌이 포함되면 표시 순서대로 입력합니다.
+`reference_ids` 배열의 순서는 인용 안의 표시 순서와 같아야 합니다.
 
-```json
-"reference_numbers": [4, 7, 8]
-```
-
-## 5. 비표준 범위를 직접 추가
-
-`part`, `paragraph_index`, `start`, `end`, `text`를 모두 지정합니다.
+## 5. 참고문헌 절 범위 직접 지정
 
 ```json
 {
-  "part": "word/document.xml",
-  "paragraph_index": 15,
-  "start": 30,
-  "end": 33,
-  "text": "가-1",
-  "style": "manual-range",
-  "reference_numbers": [12],
-  "action": "map"
+  "reference_section": {
+    "heading_paragraph_index": 80,
+    "start_paragraph_index": 81,
+    "end_paragraph_index": 135
+  }
 }
 ```
 
-위치는 각 문단의 "보이는 텍스트"를 기준으로 한 0 기반 문자 offset입니다. `end` 위치의 문자는 포함하지 않습니다. 지정한 범위가 복잡한 OOXML 요소와 겹치면 보존을 위해 strict 모드가 차단할 수 있습니다.
+다음 상황에서 사용합니다.
 
-## 6. 후보 제외
+- 참고문헌 제목이 일반적인 제목이 아님
+- 제목과 참고문헌 사이에 빈 문단이나 설명문이 있음
+- 자동으로 다음 장 제목을 참고문헌 일부로 잘못 포함함
 
-실제 인용이 아닌 경우에만 사용합니다.
+## 6. 보고서에서 매핑 파일 만들기
 
-```json
-{
-  "candidate_id": "cite-...",
-  "action": "ignore",
-  "reason": "표 번호임"
-}
-```
-
-`ignore`는 해당 토큰을 EndNote 필드로 만들지 않습니다. 잘못 제외하면 인용 누락이 생기므로 원문과 참고문헌을 대조한 뒤 사용해야 합니다.
-
-## 7. 매핑 적용과 검증
+1. `--analyze-only` 또는 실패한 strict 실행의 JSON 보고서를 엽니다.
+2. `manual_mapping_template` 전체를 새 파일에 복사합니다.
+3. 각 `citation_overrides[].reference_ids`를 확정합니다.
+4. 필요한 경우 `reference_overrides`에 누락된 서지정보를 추가합니다.
+5. 다음 명령으로 다시 실행합니다.
 
 ```bash
-python endnote_docx.py \
-  -i manuscript.docx \
-  -o manuscript_EndNote.docx \
-  --mapping mapping.json \
-  --strict \
-  --report conversion-report.json
+python endnote_docx.py manuscript.docx --mapping mapping.json
 ```
 
-다음을 모두 확인합니다.
+## 7. 검증 규칙
 
-- `status == "converted"`
-- `counts.unresolved == 0`
-- `issues`에 `error`가 없음
-- `validation.visible_text_and_character_properties_preserved == true`
-- 각 `validation.field_parts[].valid == true`
-- `staging_zip_test == "passed"`
-- `staging_reopen == "passed"`
+수동 매핑을 사용해도 다음 항목은 자동 검증됩니다.
 
-마지막으로 Word+EndNote 수용시험을 수행합니다.
+- 지정한 문단과 문자 범위가 실제 문서에 존재하는지
+- `exact_text`가 해당 범위와 일치하는지
+- 모든 `reference_ids`가 하나의 레코드로 확정되는지
+- 인용 삽입 후 가시 텍스트와 문자별 run 서식이 동일한지
+- 필드 구조와 Base64 EndNote XML이 유효한지
+
+## 8. 주의할 점
+
+- 자동 보고서의 문단 번호는 문서 편집 후 달라질 수 있습니다. 매핑 파일을 만든 뒤 원고 내용을 바꾸었다면 다시 분석합니다.
+- 같은 번호가 두 참고문헌에 중복되면 `id`를 사용해 구분합니다.
+- 디지털 서명된 DOCX는 변환하면 서명이 무효화됩니다. 서명되지 않은 작업 사본을 사용합니다.
+- 인용 문자열이 content control의 안팎을 동시에 가로지르면 strict 모드가 안전을 위해 차단할 수 있습니다. Word에서 해당 인용을 하나의 일반 텍스트 범위로 정리한 뒤 다시 실행하는 것이 가장 보존적인 해결입니다.

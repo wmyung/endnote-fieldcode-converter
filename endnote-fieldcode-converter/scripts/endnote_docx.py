@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Compatibility launcher for the hardened repository-root converter."""
-from __future__ import annotations
-import runpy
 from pathlib import Path
+import sys
 
-ROOT_SCRIPT = Path(__file__).resolve().parents[2] / "endnote_docx.py"
-runpy.run_path(str(ROOT_SCRIPT), run_name="__main__")
+SKILL_ROOT = Path(__file__).resolve().parents[1]
+if str(SKILL_ROOT) not in sys.path:
+    sys.path.insert(0, str(SKILL_ROOT))
+
+from endnote_hardened.core import cli
+
+if __name__ == "__main__":
+    raise SystemExit(cli())

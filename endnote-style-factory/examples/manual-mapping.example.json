@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "source_spec_sha256": "dbc2f710bd0d46595b4f1ebe310d6d4f1cac213830a10ead05f2491e42d6f76b",
+  "overrides": [
+    {
+      "path": "/citation/multiple_citation_delimiter",
+      "value": "; ",
+      "reason": "Corrected after reviewing an additional journal example.",
+      "evidence_note": "The additional example separates nonconsecutive citations with semicolons."
+    }
+  ]
+}

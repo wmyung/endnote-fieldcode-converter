@@ -1,49 +1,32 @@
 {
   "version": 1,
-  "document_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-  "reference_section": {
-    "heading_paragraph_index": 42
-  },
-  "reference_overrides": {
-    "2": {
-      "title": "Corrected title",
-      "doi": "10.1000/corrected.2"
-    }
-  },
-  "additional_references": [
+  "reference_overrides": [
     {
-      "num": 99,
-      "authors": ["Manual M", "Reviewer R"],
-      "title": "Manually supplied record",
-      "journal": "Manual Journal",
-      "year": "2024",
+      "id": "smith2020",
+      "number": 1,
+      "rec_number": 1001,
+      "type": "journal_article",
+      "authors": [
+        {"family": "Smith", "given": "John"},
+        {"family": "Doe", "given": "Ann"}
+      ],
+      "year": "2020",
+      "title": "Example article title",
+      "container_title": "Example Journal",
       "volume": "12",
       "issue": "3",
-      "pages": "101-110",
-      "doi": "10.1000/manual.99",
-      "pmid": "12345678"
+      "pages": "45-52",
+      "doi": "10.1000/example"
     }
   ],
-  "citation_mappings": [
-    {
-      "candidate_id": "cite-example-unresolved",
-      "reference_numbers": [99],
-      "action": "map"
-    },
+  "citation_overrides": [
     {
       "part": "word/document.xml",
-      "paragraph_index": 7,
-      "start": 24,
-      "end": 27,
-      "text": "XYZ",
-      "style": "manual-range",
-      "reference_numbers": [1],
-      "action": "map"
-    },
-    {
-      "candidate_id": "cite-example-not-a-citation",
-      "action": "ignore",
-      "reason": "This token is a table number, not a citation."
+      "paragraph_index": 12,
+      "exact_text": "(Smith, 2020)",
+      "occurrence": 1,
+      "reference_ids": ["smith2020"]
     }
-  ]
+  ],
+  "global_text_mappings": {}
 }

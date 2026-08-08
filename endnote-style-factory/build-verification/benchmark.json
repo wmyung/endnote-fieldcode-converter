@@ -1,0 +1,45 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "linux",
+  "cpu_count": 5,
+  "total_memory_bytes": 6368813056,
+  "benchmarks": {
+    "ingest_text": {
+      "repeats": 100,
+      "mean_seconds": 4.05890499951056e-05,
+      "median_seconds": 3.8190999930520775e-05,
+      "min_seconds": 3.712499983521411e-05,
+      "max_seconds": 0.0001720049999676121,
+      "rss_delta_bytes": 69632,
+      "result_type": "SourceDocument"
+    },
+    "strict_validation": {
+      "repeats": 100,
+      "mean_seconds": 0.0006242950299974836,
+      "median_seconds": 0.0006076655001834297,
+      "min_seconds": 0.0005870400000276277,
+      "max_seconds": 0.0012441940002645424,
+      "rss_delta_bytes": 94208,
+      "result_type": "ValidationReport"
+    },
+    "preview_render": {
+      "repeats": 100,
+      "mean_seconds": 0.004442623600011757,
+      "median_seconds": 0.004405019499927221,
+      "min_seconds": 0.004320936000112852,
+      "max_seconds": 0.006176756000058958,
+      "rss_delta_bytes": 1888256,
+      "result_type": "str"
+    },
+    "synthetic_ens_patch": {
+      "repeats": 100,
+      "mean_seconds": 0.00561399941002037,
+      "median_seconds": 0.005484675499701552,
+      "min_seconds": 0.0053709519997937605,
+      "max_seconds": 0.008480390999920928,
+      "rss_delta_bytes": 196608,
+      "result_type": "tuple"
+    }
+  },
+  "note": "Local LLM inference is model- and hardware-dependent and is intentionally not benchmarked here."
+}
