@@ -1,11 +1,11 @@
 # 빌드 및 회귀시험 검증 보고서
 
-- 빌드명: EndNote Field Code Converter Hardened 2.0.1
-- 버전: `2.0.1-hardened`
+- 빌드명: EndNote Field Code Converter Hardened 2.0.2
+- 버전: `2.0.2-hardened`
 - 검증일: 2026-08-08 (KST)
 - 사용자 제공 ZIP SHA-256: `3b3ebb40ae6b02cf1791855dc37ffcc546ea2ff0257a4693fb93ace7f1a43cba`
-- 핵심 스크립트 SHA-256: `7a6a2ff0f30f3a16758ff44a44da885e1d673cd474096819333a5e6bccdcf955`
-- 회귀시험 SHA-256: `8e041fbbb8cc9fd4a65d037a2d2242ecc5290a8337a3ab68a85984fae730447f`
+- 핵심 스크립트 SHA-256: `d486a46631567685805b6b1d70efbde6257ea7e8cd5d598197e740b4da99b382`
+- 회귀시험 SHA-256: `1474e4ca06faa4ffdb80a9ff324e8e160fcb037311c9ff876cf5652b86f55c93`
 
 ## 1. 검증 환경
 
@@ -26,7 +26,7 @@ macOS 26.5.1 arm64
 - 바깥 `EN.CITE`와 중첩 `EN.CITE.DATA`에 같은 `w:fldData`를 중복 저장함
 - XML/ZIP 입력 자원 제한과 컨테이너 경계 검사가 충분하지 않음
 
-2.0.1에서는 참고문헌을 제목의 직접 형제인 연속 번호 문단으로 제한하고, 본문 시작점·인용 계열 선택·통계값 보호 규칙을 추가했습니다. 인용 범위는 동일한 즉시 XML 컨테이너 안에서만 분리하고, `w:fldData`는 중첩 `EN.CITE.DATA` 시작 필드에 한 번만 저장합니다. 비수정 ZIP member는 다시 직렬화하지 않습니다.
+2.0.1~2.0.2에서는 참고문헌을 제목의 직접 형제인 연속 번호 문단으로 제한하고, 본문 시작점·인용 계열 선택·통계값 보호 규칙을 추가했습니다. 서로 다른 인라인 wrapper에 연속된 위첨자도 각각의 인용으로 분리합니다. 인용 범위는 동일한 즉시 XML 컨테이너 안에서만 편집하고, `w:fldData`는 중첩 `EN.CITE.DATA` 시작 필드에 한 번만 저장합니다. 비수정 ZIP member는 다시 직렬화하지 않습니다.
 
 ## 3. 자동 검증
 
@@ -39,7 +39,7 @@ python verify_hardened_build.py
 ```text
 바이트코드 컴파일: 통과
 CLI --help: 통과
-자동 회귀시험: 12/12 통과
+자동 회귀시험: 13/13 통과
 Hardened build verification: PASSED
 ```
 
@@ -54,6 +54,7 @@ Hardened build verification: PASSED
 7. RIS, ENW, BibTeX, JSON/CSL-JSON 파서
 8. 참고문헌 연속 번호 경계
 9. 표지 소속 번호와 소수·신뢰구간 조각 오탐 방지
+10. 서로 다른 인라인 wrapper에 연속된 위첨자 인용의 독립 변환
 
 ## 4. 실제 제공 DOCX E2E
 
@@ -114,7 +115,7 @@ OOXML 구조는 공개 Word complex-field 규칙과 관찰된 `ADDIN EN.CITE { A
 ## 7. 종합 판정
 
 - 2.0.0 사용자 제공본: 실제 원고 E2E 실패
-- 2.0.1 보완본: 자동 시험 12/12 및 실제 원고 24/24 인용 변환 통과
+- 2.0.2 보완본: 자동 시험 13/13 및 실제 원고 24/24 인용 변환 통과
 - DOCX ZIP·XML·field 구조·보이는 텍스트·문자 속성·비수정 member 보존: 통과
 - 29쪽 렌더링: 통과
 - Microsoft Word + EndNote CWYW proprietary 수용시험: 별도 확인 필요

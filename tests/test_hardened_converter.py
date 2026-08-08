@@ -435,6 +435,29 @@ class HardenedConverterTests(unittest.TestCase):
             ("numeric-plain", [1]),
             ("numeric-superscript", [2]),
         ])
+
+    def test_adjacent_superscripts_in_different_wrappers_are_separate_citations(self):
+        document = etree.Element(W + "document", nsmap=NSMAP)
+        body = etree.SubElement(document, W + "body")
+        paragraph(body, ["Abstract"])
+        evidence = paragraph(body, ["Evidence"])
+        hyperlink = etree.SubElement(evidence, W + "hyperlink")
+        run(hyperlink, "1", superscript=True)
+        insertion = etree.SubElement(evidence, W + "ins", {W + "id": "1"})
+        run(insertion, "1", superscript=True)
+        paragraph(body, ["References"])
+        paragraph(body, ["1. Alpha A. First paper. Journal. 2020;1:1-2."])
+        paragraphs = MODULE.paragraphs_in_root(document)
+        section = MODULE.find_reference_section(paragraphs, {})
+        issues = []
+        references = MODULE.parse_reference_paragraphs(paragraphs, section, issues)
+        candidates = MODULE.detect_citations_in_paragraph(
+            "word/document.xml", 1, paragraphs[1], references
+        )
+        self.assertEqual(
+            [(candidate.text, candidate.reference_numbers, candidate.status) for candidate in candidates],
+            [("1", [1], "mapped"), ("1", [1], "mapped")],
+        )
         decimal_text = "adjusted odds ratio 3.20; confidence interval"
         decimal_start = decimal_text.index("20")
         self.assertTrue(MODULE.blocked_superscript_context(decimal_text, decimal_start, decimal_start + 2))

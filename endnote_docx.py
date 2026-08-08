@@ -41,7 +41,7 @@ try:
 except ImportError as exc:  # pragma: no cover
     raise SystemExit("Missing dependency: lxml. Install: python -m pip install -r requirements-hardened.txt") from exc
 
-__version__ = "2.0.1-hardened"
+__version__ = "2.0.2-hardened"
 
 NS_W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 NS_R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
@@ -1297,6 +1297,24 @@ def chars_are_superscript(spans: Sequence[TextSpan], start: int, end: int, text:
     return True
 
 
+def split_range_by_immediate_container(
+    spans: Sequence[TextSpan], start: int, end: int
+) -> List[Tuple[int, int]]:
+    """Split a flattened range where adjacent runs belong to different wrappers."""
+    groups: List[Tuple[int, int, Optional[etree._Element]]] = []
+    for span in spans:
+        overlap_start = max(start, span.start)
+        overlap_end = min(end, span.end)
+        if overlap_start >= overlap_end:
+            continue
+        parent = span.run.getparent()
+        if groups and groups[-1][2] is parent and groups[-1][1] == overlap_start:
+            groups[-1] = (groups[-1][0], overlap_end, parent)
+        else:
+            groups.append((overlap_start, overlap_end, parent))
+    return [(group_start, group_end) for group_start, group_end, _parent in groups]
+
+
 def blocked_superscript_context(text: str, start: int, end: int) -> bool:
     left = text[max(0, start - 16) : start]
     right = text[end : min(len(text), end + 8)]
@@ -1494,6 +1512,19 @@ def detect_citations_in_paragraph(
             continue
         if blocked_superscript_context(text, match.start(), match.end()):
             continue
+        container_ranges = split_range_by_immediate_container(spans, match.start(), match.end())
+        if len(container_ranges) > 1:
+            fragments = [text[start:end] for start, end in container_ranges]
+            if all(re.fullmatch(NUM_INNER, fragment) for fragment in fragments):
+                for (start, end), fragment in zip(container_ranges, fragments):
+                    numbers = expand_numeric_sequence(fragment)
+                    unknown = [number for number in numbers if number not in ref_by_num]
+                    reason = f"Reference number(s) not found: {unknown}." if unknown else ""
+                    add_candidate(
+                        found, part, paragraph_index, start, end, fragment,
+                        "numeric-superscript", [] if unknown else numbers, reason,
+                    )
+                continue
         numbers = expand_numeric_sequence(match.group(1))
         unknown = [n for n in numbers if n not in ref_by_num]
         reason = f"Reference number(s) not found: {unknown}." if unknown else ""

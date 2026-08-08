@@ -12,7 +12,7 @@ python scripts/endnote_docx.py -i manuscript.docx --analyze --strict --report ma
 python scripts/endnote_docx.py -i manuscript.docx -o manuscript_EndNote.docx --strict --report manuscript.endnote-report.json
 ```
 
-The launcher resolves the repository root and executes `endnote_docx.py` version `2.0.1-hardened`.
+The launcher resolves the repository root and executes `endnote_docx.py` version `2.0.2-hardened`.
 
 ## Required workflow
 

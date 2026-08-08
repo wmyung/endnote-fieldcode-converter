@@ -1,4 +1,4 @@
-# EndNote Field Code Converter — Hardened 2.0.1
+# EndNote Field Code Converter — Hardened 2.0.2
 
 Plain-text citations and an existing reference list in a Microsoft Word `.docx` manuscript are converted into EndNote-compatible Word fields while preserving the document's visible text and formatting as far as the OOXML structure permits.
 
