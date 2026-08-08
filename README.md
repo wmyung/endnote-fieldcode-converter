@@ -2,6 +2,16 @@
 
 Plain-text citations and an existing reference list in a Microsoft Word `.docx` manuscript are converted into EndNote-compatible Word fields while preserving the document's visible text and formatting as far as the OOXML structure permits.
 
+## LLM agent usage
+
+Public source repository: <https://github.com/wmyung/endnote-fieldcode-converter>
+
+This repository can be provided as a source/skill link to your own Codex, Claude Code, or Hermes agent. Give the agent this objective:
+
+> Inspect the DOCX, identify its citation style and reference list, recover safe citation mappings when automatic detection is incomplete, produce a validated EndNote-compatible DOCX, and verify ZIP/XML integrity, field balance, and visible-text preservation before reporting completion. Do not stop at the first parsing error and do not invent bibliographic records that are absent from the document or supplied metadata.
+
+The agent should work on a copy, analyze first, use explicit mappings for nonstandard ranges, convert in strict mode, and report any remaining unsafe range instead of claiming success.
+
 The hardened converter is the default entry point:
 
 ```bash

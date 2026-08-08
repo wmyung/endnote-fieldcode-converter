@@ -5,6 +5,12 @@ description: Convert plain-text citations and a reference list in DOCX manuscrip
 
 # EndNote Field Code Converter
 
+## Agent objective
+
+Act as an accountable document-conversion agent, not a one-shot text model. Your goal is to deliver a validated EndNote-compatible DOCX from the user's original by inspecting the document, locating its reference list, recovering safe citation mappings when automatic detection is incomplete, converting on a copy, and verifying the output before reporting completion. If the first parser or style decision fails, investigate the analysis report and retry with a different safe mapping or citation style. Do not stop at the first `No usable references` or unresolved-citation message, and do not invent references that are absent from the DOCX or supplied metadata.
+
+Public repository link for Codex, Claude Code, and Hermes: <https://github.com/wmyung/endnote-fieldcode-converter>
+
 Use the hardened root converter through the compatibility launcher:
 
 ```bash
