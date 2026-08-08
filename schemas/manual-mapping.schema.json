@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:endnote-fieldcode-converter:manual-mapping:v1",
+  "title": "EndNote DOCX converter manual mapping",
+  "type": "object",
+  "required": ["version"],
+  "properties": {
+    "version": {"const": 1},
+    "reference_section": {
+      "type": "object",
+      "properties": {
+        "heading_paragraph_index": {"type": "integer", "minimum": 0},
+        "start_paragraph_index": {"type": "integer", "minimum": 0},
+        "end_paragraph_index": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "reference_overrides": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/reference"}
+    },
+    "citation_overrides": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/citation"}
+    },
+    "global_text_mappings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"oneOf": [{"type": "string"}, {"type": "integer"}]},
+        "minItems": 1
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "author": {
+      "type": "object",
+      "properties": {
+        "family": {"type": "string"},
+        "given": {"type": "string"},
+        "last": {"type": "string"},
+        "first": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "number": {"type": "integer", "minimum": 1},
+        "rec_number": {"type": "integer", "minimum": 1},
+        "type": {"type": "string"},
+        "ref_type": {"type": "string"},
+        "authors": {"type": "array", "items": {"$ref": "#/$defs/author"}},
+        "title": {"type": "string"},
+        "container_title": {"type": "string"},
+        "container-title": {"type": "string"},
+        "journal": {"type": "string"},
+        "book_title": {"type": "string"},
+        "year": {"type": ["string", "integer"]},
+        "volume": {"type": ["string", "integer"]},
+        "issue": {"type": ["string", "integer"]},
+        "pages": {"type": "string"},
+        "page": {"type": "string"},
+        "publisher": {"type": "string"},
+        "place": {"type": "string"},
+        "doi": {"type": "string"},
+        "DOI": {"type": "string"},
+        "pmid": {"type": ["string", "integer"]},
+        "PMID": {"type": ["string", "integer"]},
+        "url": {"type": "string"},
+        "URL": {"type": "string"},
+        "raw_text": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "citation": {
+      "type": "object",
+      "required": ["part", "paragraph_index", "reference_ids"],
+      "properties": {
+        "part": {"type": "string", "pattern": "^word/.+\\.xml$"},
+        "paragraph_index": {"type": "integer", "minimum": 0},
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1},
+        "exact_text": {"type": "string", "minLength": 1},
+        "text": {"type": "string", "minLength": 1},
+        "occurrence": {"type": "integer", "minimum": 1},
+        "reference_ids": {
+          "type": "array",
+          "items": {"oneOf": [{"type": "string"}, {"type": "integer"}]},
+          "minItems": 1
+        },
+        "references": {
+          "type": "array",
+          "items": {"oneOf": [{"type": "string"}, {"type": "integer"}]},
+          "minItems": 1
+        }
+      },
+      "anyOf": [
+        {"required": ["start", "end"]},
+        {"required": ["exact_text"]},
+        {"required": ["text"]}
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -14,7 +14,7 @@ gh repo create endnote-fieldcode-converter \
   --source=. \
   --remote=origin \
   --push \
-  --description "ChatGPT Skill and Python script for converting plain-text numeric citations in DOCX manuscripts into EndNote field codes."
+  --description "Preservation-first DOCX-to-EndNote field conversion with XML/ENW/RIS library transfer files and verified download bundles."
 ```
 
 ## Option B: Existing empty repository
@@ -33,7 +33,7 @@ git push -u origin main
 ## Suggested GitHub topics
 
 ```text
-endnote docx word references citations manuscript biomedical-writing chatgpt-skill ooxml crossref
+endnote docx word references citations manuscript biomedical-writing chatgpt-skill ooxml xml ris bibliography
 ```
 
 ## License
